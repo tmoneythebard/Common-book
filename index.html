@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#2f5d43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Common Book">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Common Book</title>
+<meta name="description" content="A gentle personal notebook app for one person, kept only on your own device: jot down anything in a quick note box, keep a simple to-do list and events, remember the people you love with birthdays, family, favourite things, gift ideas and a timeline of conversations, plan meals from the family's own recipes and what is in the house, keep a shopping list that fills itself from what is running low at home, and follow the Catholic church year with seasons, feast days and patron saints. Warm green, Marian blue and blush look with a serif heading, works on phone and laptop.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf7f4,#1b1418);--ink:light-dark(#2b1d26,#f4ebef);--mute:light-dark(#7a6570,#b9a6b0);
+--line:light-dark(#efe0e1,#3a2b33);--card:light-dark(#ffffff,#251c21);
+--plum:light-dark(#2f5d43,#1f3d2c);--blue:light-dark(#2f5d9e,#8fb3ea);--blush:light-dark(#f7e3e3,#46283a);--blushk:light-dark(#6e2f4f,#f6d3e2);
+--gold:light-dark(#fbefd2,#4a3a18);--goldk:light-dark(#6b4c00,#f3d88f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{cursor:pointer;border:1.5px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;background:var(--card)}
+button.pri{background:var(--plum);color:#fff;border-color:var(--plum)}
+button.ghost{background:none;border-color:transparent}
+button.sm{min-height:38px;padding:0 14px;font-size:14px}
+label{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:12px 0 4px}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600}
+.pad{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--plum);color:#fff;padding-top:max(22px,env(safe-area-inset-top,0px));padding-bottom:22px}
+header .dt{opacity:.8;font-size:15px;margin:0 0 2px}
+header h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 16px}
+#cap{display:flex;gap:8px}
+#cap input{border:0;background:#fff;color:#2b1d26;flex:1;border-radius:999px;padding:10px 18px}
+#cap button{background:#f6d3e2;color:#2f5d43;border:0;flex:none}
+#capopts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+#capopts button{min-height:36px;font-size:14px;background:rgba(255,255,255,.14);color:#fff;border:0}
+#capopts button[aria-pressed=true]{background:#fff;color:#2f5d43}
+main a{color:var(--blue);font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;display:flex;align-items:center;gap:6px;min-height:50px;padding:0 10px;color:var(--mute);text-decoration:none;font-weight:700;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--blue)}
+.n{background:var(--blue);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;font-weight:800}
+:root .n{color:light-dark(#fff,#1b1418)}
+main{padding-top:20px;padding-bottom:80px}
+h2{font-size:24px;margin:28px 0 10px}
+h2:first-child{margin-top:4px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .t{flex:1}
+.row .s,.s{color:var(--mute);font-size:14px}
+.chk{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:2px solid var(--mute);background:none;flex:none}
+.chk[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.done .t>div:first-child{text-decoration:line-through;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 10px;background:var(--card);border:1px solid var(--line);margin:2px 6px 2px 0}
+.pill.hot{background:var(--gold);color:var(--goldk);border-color:transparent}
+.pill.late{background:var(--blush);color:var(--blushk);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.pc{text-align:left;display:block;width:100%;padding:16px;min-height:0;background:var(--card);border:1.5px solid var(--line);border-radius:18px;font-weight:400}
+.pc b{font-size:18px;display:block;font-family:Lora,Georgia,serif}
+.av{width:46px;height:46px;border-radius:50%;background:var(--blush);color:var(--blushk);display:grid;place-items:center;font-weight:800;flex:none;font-family:Lora,Georgia,serif}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:18px;color:var(--mute)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bar input{flex:1 1 200px;width:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+#sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(30,10,20,.45)}
+#sheet.open{display:flex;justify-content:center;align-items:flex-end}
+#sheet .box{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){#sheet.open{align-items:center}#sheet .box{border-radius:22px}}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sh h3{margin:0;font-size:24px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.log{border-left:3px solid var(--blush);padding:2px 0 2px 12px;margin:10px 0}
+.dl{display:flex;gap:8px;margin-bottom:6px}
+.dl input:first-child{flex:1.3}.dl input:nth-child(2){flex:1}
+.gr{flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid var(--line)}.gr input{flex:1 1 7.5em!important}.gl{flex:1 1 7.5em;display:flex;flex-direction:column;gap:2px;margin:0;font-size:12px;font-weight:700;color:var(--mute)}.gl input{width:100%;font-weight:400;flex:none!important}.gl:first-child{flex-basis:100%}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#2b1d26;color:#fff;border-radius:999px;padding:6px 8px 6px 18px;display:none;align-items:center;gap:8px;z-index:30;max-width:92vw}
+#toast button{background:none;color:#f6d3e2;border:0}
+#where{background:var(--gold);color:var(--goldk)}#where ol{margin:8px 0;padding-left:22px}#where li{margin:4px 0}
+#bkb{background:var(--blush);color:var(--blushk);font-size:15px}
+#note{display:none;background:var(--gold);color:var(--goldk);padding:10px 16px;font-size:14px}
+.muted{color:var(--mute);font-size:14px}
+.church{max-width:720px}
+.rc{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.rc img{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--blush)}
+.rc b{font-family:Lora,Georgia,serif;font-size:17px}
+.warn{color:light-dark(#b3261e,#ff9a8f);font-weight:700;margin:8px 0 0}.warn:empty{display:none}
+.pk[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+#rsw:empty{display:none}#rstrip{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;color:#fff;font-size:14px}#rstrip span{font-weight:700;margin-right:2px}
+#rstrip button{min-height:36px;font-size:14px;background:#fff;color:var(--plum);border:0;padding:0 12px}#rstrip button[data-a="caprx"]{background:rgba(255,255,255,.2);color:#fff}
+.tmrw{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
+.opt{margin-top:6px;font-size:13px;color:var(--mute);font-style:italic}
+.pill.feast{background:none;color:var(--ink);border:1px solid var(--line);font-weight:700}
+.vdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #8a8a8a}
+.vdot.red{background:#b3261e;border-color:#b3261e}.vdot.white{background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.chips button{min-height:38px;font-size:14px;font-weight:600;padding:0 14px}
+.chips button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.mc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.mc b{font-family:Lora,Georgia,serif;font-size:18px}
+.wk{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wk .dn{font-weight:700}.wk .dn small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.cal{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px;margin:4px 0 8px;max-width:340px}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}.calh b{font-family:Lora,Georgia,serif;font-size:17px}
+.calh button{min-height:36px;width:36px;padding:0;font-size:18px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.calg span{font-size:12px;color:var(--mute);font-weight:700;padding:2px 0}
+.calg button{min-height:36px;padding:0;border:0;border-radius:10px;background:none;font-weight:600;font-size:14px;position:relative}
+.calg button.o{color:var(--mute);opacity:.45}
+.calg button.td{background:var(--plum);color:#fff}
+.calg button.sel{outline:2px solid var(--blue);outline-offset:-2px}
+.calg button i{position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--blue)}
+.calg button.td i{background:#fff}
+.cald{margin-top:8px;font-size:14px}.cald div{padding:4px 0;border-top:1px solid var(--line)}
+.stp{display:flex;align-items:center;gap:4px;flex:none}.stp button{min-height:40px;width:40px;padding:0;font-size:20px}.stp span{min-width:2.2em;text-align:center;font-weight:800}
+.seg{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--plum);background:var(--plum);color:#fff}
+.ok{background:light-dark(#e3f0df,#1f3a28);color:light-dark(#2f5d43,#bfe3c3);border-color:transparent}
+.lc{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.kv{margin:6px 0}.kv b{color:var(--mute);font-weight:700;font-size:14px;display:block}
+.kv div{white-space:pre-wrap}
+.gift{background:var(--blush);color:var(--blushk);border-radius:20px;padding:20px 22px;margin-bottom:18px}
+.gift h2{margin:0 0 6px;font-size:26px}
+.gift p{margin:0 0 10px;white-space:pre-wrap}
+.pc.grp .gh{display:block;text-align:left;padding:0;min-height:0;width:100%;background:none;border:0}.pc.grp .gh b{font-size:18px;display:block}
+.srow{display:block;width:100%;text-align:left;padding:10px 0;min-height:0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400}.srow b{display:block}.srow .s{display:block}.srow .sd{font-style:italic}mark{background:#f6d9df;color:inherit;border-radius:3px;padding:0 1px}.flash{animation:fl 2s}@keyframes fl{0%,40%{background:#f6d9df}100%{background:transparent}}
+.tl{position:relative;margin:8px 0 0 6px;border-left:2px solid var(--line);padding-left:16px}.tl .log{position:relative;border-left:0;padding:2px 0;margin:0 0 14px}.tl .log::before{content:'';position:absolute;left:-23px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid var(--card)}.tlm{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:4px 0 10px -16px;padding-left:16px}.edhint{color:var(--mute);font-size:12px;opacity:.7}
+.rbox{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;margin:12px 0}.rbox h4{margin:0 0 6px;font-family:Lora,serif;font-size:18px}.rbox ul,.rbox ol{margin:0;padding-left:22px}.rbox li{margin:4px 0;line-height:1.45}.rbox ol li{margin:8px 0}.rbox .ih{font-weight:800;margin:10px 0 2px;font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){.row,.pc{transition:background .15s}}
+</style>
+</head>
+<body>
+<script type="application/json" id="welcome">{"app":"my-book","v":1,"data":{}}</script>
+<div id="note"></div>
+<div id="where" class="pad" hidden><div class="wrap" style="padding:14px 0"></div></div>
+<div id="bkb" class="pad" hidden><div class="wrap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0"><span id="bkbT" style="flex:1 1 220px"></span><button class="pri sm" data-a="bkdo">Back up now</button><button class="ghost sm" data-a="bklater">Later</button></div></div>
+<header class="pad"><div class="wrap">
+  <p class="dt" id="hdt"></p>
+  <h1 id="hi">Hello</h1>
+  <form id="cap" autocomplete="off">
+    <input id="capIn" placeholder="Jot anything down… pick up flowers Saturday" aria-label="Quick note">
+    <button type="submit">Save</button>
+  </form>
+  <div id="capopts" role="group" aria-label="Save as">
+    <button type="button" data-k="inbox" aria-pressed="true">Note</button>
+    <button type="button" data-k="task" aria-pressed="false">To-do</button>
+    <button type="button" data-k="event" aria-pressed="false">Event</button>
+    <button type="button" data-k="person" aria-pressed="false">Timeline</button>
+  </div>
+  <div id="rsw"></div>
+</div></header>
+<nav class="pad" aria-label="Sections"><div class="wrap">
+  <a href="#today">Today</a>
+  <a href="#search" aria-label="Search">&#128269; Search</a>
+  <a href="#notes">Notes <span class="n" id="nIn" hidden></span></a>
+  <a href="#todo">To-do</a>
+  <a href="#people">People</a>
+  <a href="#prayer">Prayer</a>
+  <a href="#meals">Meals</a>
+  <a href="#readwatch">Read &amp; watch</a>
+  <a href="#shopping">Shopping <span class="n" id="nShop" hidden></span></a>
+  <a href="#backup">Backup</a>
+</div></nav>
+<main class="pad"><div class="wrap" id="view"><p class="muted">Opening your book…</p></div></main>
+<div id="sheet" role="dialog" aria-modal="true"><div class="box" id="sbox"></div></div>
+<div id="toast" role="status"><span id="tmsg"></span><button id="tundo" type="button">Undo</button></div>
+<script>
+{
+const APPSRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const dayDiff=s=>Math.round((parse(s)-parse(today()))/864e5);
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const nice=s=>{if(!s)return'';const n=dayDiff(s);if(n===0)return'Today';if(n===1)return'Tomorrow';if(n===-1)return'Yesterday';return parse(s).toLocaleDateString(undefined,{weekday:n>-7&&n<7?'short':undefined,month:'short',day:'numeric',year:parse(s).getFullYear()!==new Date().getFullYear()?'numeric':undefined})};
+const when=ms=>ms?new Date(ms).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+/* everything personal (her name, a note, her patron saints) arrives in a welcome file she opens once; none of it is in this page */
+const ME=()=>S.data.prefs.me||{};
+const MINE_=()=>ME().patrons||[];
+/* the household supplies from the family workbook, loaded only when she asks */
+const SUPPLIES=[['Toilet paper','Household',4],['Paper towels','Household',2],['Dish soap','Kitchen',1],['Laundry detergent','Household',1],['Trash bags','Household',1],['Coffee','Pantry',1],['Milk','Fridge',1],['Eggs','Fridge',1],['Bread','Pantry',1],['Shampoo','Bathroom',1],['Toothpaste','Bathroom',1],['Batteries','Household',4]];
+const SCATS=['Household','Kitchen','Pantry','Fridge','Freezer','Bathroom','Pets','Other'];
+const COLS=['inbox','tasks','people','feasts','prefs','stock','shop','meals','plan','events','media','prayers'];
+const S={mode:'wait',data:{inbox:{},tasks:{},people:{},feasts:{},prefs:{},stock:{},shop:{},meals:{},plan:{},events:{},media:{},prayers:{}},db:null,base:''};
+const LK='my-book-v1';
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j)for(const c of COLS)S.data[c]=j[c]||{}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(S.data));BK.dirty=true;bkSave();clearTimeout(S.bkT);S.bkT=setTimeout(bkCheck,4000)}catch(e){showNote('Your phone would not save that change. It may be out of space.')}}
+function put(col,o){o.updated=Date.now();S.data[col][o.id]=o;if(S.mode==='db'){S.db.doc(S.base+col+'/'+o.id).set(o).catch(err)}else saveLocal();render()}
+function del(col,id){const o=S.data[col][id];delete S.data[col][id];if(S.mode==='db'){S.db.doc(S.base+col+'/'+id).delete().catch(err)}else saveLocal();render();return o}
+function err(e){showNote('A change could not be saved. Check your connection and try again.');console.warn(e)}
+function showNote(t){const n=$('#note');n.textContent=t;n.style.display=t?'block':'none'}
+
+let canStore=true;try{localStorage.setItem('my-book-test','1');canStore=localStorage.getItem('my-book-test')==='1';localStorage.removeItem('my-book-test')}catch(e){canStore=false}
+const okPlace=location.protocol==='file:'||location.protocol==='https:'||location.protocol==='http:';
+function whereCard(){const el=$('#where');if(canStore&&okPlace){el.hidden=true;return}
+  el.firstElementChild.innerHTML=`<b>Before you start: open this book the lasting way.</b> Right now it is open from a temporary link (${location.protocol.replace(':','')}), so what you write may not be kept and the link can stop working.<ol><li>Make sure <b>Common-Book.html</b> is in your phone\u2019s <b>Download</b> folder (in the email, tap the download arrow on the attachment).</li><li>Open <b>Chrome</b>, tap the address bar, and type exactly: <b style="user-select:all;word-break:break-all">file:///sdcard/Download/Common-Book.html</b> then tap Go. If Chrome asks to see your files, tap <b>Allow</b>.</li><li>When the book opens, tap the <b>⋮</b> menu, then the <b>☆</b> star to bookmark it (or <b>Add to Home screen</b>). Always open it from there, never from the email or the Files app.</li></ol></ol>`;el.hidden=false}
+async function connect(){S.mode='local';loadLocal();whereCard();
+  if(canStore&&!localStorage.getItem('my-book-welcomed')){try{const w=JSON.parse($('#welcome').textContent);bkMerge(w);BK.dirty=false;bkSave();localStorage.setItem('my-book-welcomed','1')}catch(e){console.warn(e)}}
+  if(canStore&&!localStorage.getItem('my-book-seed1')&&!S.data.prefs.seed?.rav){try{addStarter();put('prefs',{id:'seed',rav:1});localStorage.setItem('my-book-seed1','1')}catch(e){console.warn(e)}}
+  try{if(navigator.storage?.persist){S.persist=await navigator.storage.persist()}}catch(e){}
+  render();bkCheck()}
+addEventListener('storage',e=>{if(e.key===LK){loadLocal();render()}});
+
+let undoFn=null,tt=0;
+function toast(msg,undo){$('#tmsg').textContent=msg;undoFn=undo;$('#tundo').style.display=undo?'':'none';$('#toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>{$('#toast').style.display='none';undoFn=null},6000)}
+$('#tundo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').style.display='none'};
+
+function greet(){const h=new Date().getHours();$('#hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(ME().name?', '+ME().name:'');document.title=ME().name?ME().name+'\u2019s Common Book':'My Common Book';
+  $('#hdt').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}
+
+let capKind='inbox';
+document.querySelectorAll('#capopts button').forEach(b=>b.onclick=()=>{capKind=b.dataset.k;document.querySelectorAll('#capopts button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+/* ---------- words the note box understands: buy …, … done, watch: / read:, waiting on …; and the Timeline chip ---------- */
+const MON3=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+let tlPend=null,tlLast=null,smPend=null;
+const sig=t=>String(t).toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2&&!['the','and','out','for','with','from','take','put','get'].includes(w)).map(w=>w.replace(/(ies)$/,'y').replace(/([^s])s$/,'$1'));
+function fuzzy(list,q,key){const qs=new Set(sig(q));return list.map(x=>({x,n:sig(x[key]).filter(w=>qs.has(w)).length})).filter(o=>o.n).sort((a,b)=>b.n-a.n)}
+function namesIn(text){const low=String(text||'').toLowerCase();return people().filter(p=>{const f=String(p.name||'').split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g,'');return f&&new RegExp('\\b'+f+"(['’]s)?\\b").test(low)}).map(p=>p.id)}
+function stripMsg(html){$('#rsw').innerHTML=`<div id="rstrip">${html}<button type="button" data-a="caprx" aria-label="Dismiss">✕</button></div>`}
+function smartCap(v){let m;
+  if((m=v.match(/^(?:buy|get|need|pick up)\s+(.+)$/i))&&!/^(?:to|a|an|back|ready|in|out|up|together|home)\b/i.test(m[1])&&!namesIn(m[1]).length&&m[1].split(/\s+/).length<=5){let name=m[1].trim().replace(/\.$/,'');name=name[0].toUpperCase()+name.slice(1);
+    const on=[...extras(),...lowItems()].find(x=>norm(x.name)===norm(name));if(on){stripMsg(`<span>Already on the shopping list: ${esc(on.name)}</span><a class="btn sm" href="#shopping">Open list</a>`);return true}
+    const o={id:uid(),name,created:Date.now()};put('shop',o);smPend={undo:()=>del('shop',o.id)};stripMsg(`<span>On the shopping list: ${esc(name)}</span><button type="button" data-a="smgo" data-v="shopping">Open list</button><button type="button" data-a="smundo">Undo</button>`);return true}
+  if(m=v.match(/^(?:done|did|finished)[:\s]+(.+)$/i)||v.match(/^(.+?)\s+(?:is\s+)?(?:done|finished|complete)\.?$/i)){const need=Math.max(1,Math.ceil(sig(m[1]).length*0.6)),c=fuzzy(tasks().filter(t=>!t.done),m[1],'title').filter(o=>o.n>=need&&o.n>=Math.ceil(sig(o.x.title).length/2));
+    if(!c.length)return false;if(c.length===1||c[0].n>c[1].n){smDone(c[0].x.id);return true}
+    stripMsg(`<span>Which one?</span>${c.filter(o=>o.n===c[0].n).slice(0,5).map(o=>`<button type="button" data-a="smdone" data-id="${esc(o.x.id)}">${esc(o.x.title)}</button>`).join('')}`);return true}
+  if(m=v.match(/^(watch|read)\s*:\s*(.+)$/i)){let t=m[2].trim(),from='',by='';const rb=t.match(/^(.*?)[,.]?\s*(?:\(|-\s*)?recommended by\s+([^)]+)\)?$/i);if(rb){t=rb[1].trim();from=rb[2].trim()}
+    const rd=m[1].toLowerCase()==='read';if(rd){const b=t.match(/^(.*)\s+by\s+(.+)$/i);if(b){t=b[1].trim();by=b[2].trim()}}
+    const o={id:uid(),title:t,kind:rd?'Book':'Movie',status:'want',by,from,at:Date.now()};put('media',o);smPend={undo:()=>del('media',o.id)};
+    stripMsg(`<span>Added to Read &amp; watch: ${esc(t)}${by?' by '+esc(by):''}${from?' · from '+esc(from):''}</span><button type="button" data-a="medit" data-id="${esc(o.id)}">Edit</button><button type="button" data-a="smundo">Undo</button>`);return true}
+  if(m=v.match(/^waiting\s+(?:on|for)\s+(.+)$/i)){const rest=m[1],pid=namesIn(rest)[0]||'';let what=rest;if(pid){const fn=pname(pid).split(/\s+/)[0];what=rest.replace(new RegExp('^'+fn+"(['’]s)?\\s*",'i'),'').replace(/^(to|for|about)\s+/i,'').trim()||rest}
+    const who=pid?pname(pid).split(/\s+/)[0]:'';const t={id:uid(),title:'Waiting on '+(who?who+': ':'')+what,person:pid,due:addDays(7),done:false,created:Date.now()};put('tasks',t);smPend={undo:()=>del('tasks',t.id)};
+    stripMsg(`<span>${esc(t.title)} · follow up ${esc(nice(t.due))}</span><button type="button" data-a="task" data-id="${esc(t.id)}">Edit</button><button type="button" data-a="smundo">Undo</button>`);return true}
+  return false}
+function smDone(id){const t=S.data.tasks[id];if(!t)return;const prev={...t};put('tasks',{...t,done:true,doneAt:Date.now()});smPend={undo:()=>put('tasks',prev)};stripMsg(`<span>Done: ${esc(t.title)}</span><button type="button" data-a="smundo">Undo</button>`)}
+function tlParse(v){let text=' '+v+' ',d=today();const tags=[];
+  text=text.replace(/\s#([\p{L}\p{N}_-]+)/gu,(m,t)=>{const w=t.replace(/[-_]+/g,' ').trim();const ex=allTags().find(x=>x.toLowerCase()===w.toLowerCase());tags.push(ex||w[0].toUpperCase()+w.slice(1));return ' '});
+  const past=(m,dd)=>{const y=parse(today()).getFullYear();let s=y+'-'+pad(m)+'-'+pad(dd);if(s>today())s=(y-1)+'-'+pad(m)+'-'+pad(dd);return s};let m;
+  if(/\byesterday\b/i.test(text)){d=dShift(today(),-1);text=text.replace(/\s*\byesterday\b/i,'')}
+  else if(/\btoday\b/i.test(text))text=text.replace(/\s*\btoday\b/i,'');
+  else if(m=text.match(/\s(?:on\s+)?(\d{1,2})\/(\d{1,2})(?=\s)/)){d=past(+m[1],+m[2]);text=text.replace(m[0],' ')}
+  else if(m=text.match(new RegExp('\\s(?:on\\s+)?('+MON3.join('|')+')[a-z]*\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?=[\\s,])','i'))){d=past(MON3.indexOf(m[1].toLowerCase().slice(0,3))+1,+m[2]);text=text.replace(m[0],' ')}
+  return {text:text.replace(/\s+/g,' ').trim().replace(/[,;]$/,''),d,tags}}
+function tlSave(ids,o){const at=Date.now();tlLast={at,ids};ids.forEach(id=>{const p=S.data.people[id];if(p){const q={...p,log:[...(p.log||[]),{at:o.d===today()?at:0,id:at,d:o.d,text:o.text,...(o.tags.length?{tags:o.tags}:{})}]};if(!q.last||o.d>q.last)q.last=o.d;put('people',q)}});
+  const nm=ids.map(pname).filter(Boolean);stripMsg(`<span>Saved to ${esc(nm.join(' and '))}’s timeline${o.d!==today()?' · '+esc(nice(o.d)):''}${o.tags.length?' · '+esc(o.tags.join(', ')):''}</span>${ids.length===1?`<button type="button" data-a="person" data-id="${esc(ids[0])}">Open</button>`:''}<button type="button" data-a="tlundo">Undo</button>`)}
+$('#cap').onsubmit=e=>{e.preventDefault();const v=$('#capIn').value.trim();if(!v||S.mode==='wait')return;
+  if(capKind==='event'){const w=parseWhen(v),low=w.title.toLowerCase(),ppl=people().filter(p=>{const f=String(p.name||'').split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g,'');return f&&new RegExp('\\b'+f+"('s)?\\b").test(low)}).map(p=>p.id);let name=w.title.replace(/\s+with\s+[^,]*$/i,'').trim()||w.title;name=name[0].toUpperCase()+name.slice(1);const ev={id:uid(),name,date:w.due||today(),time:w.time||'',place:'',notes:'',people:ppl,remind:'',created:Date.now()};put('events',ev);$('#capIn').value='';toast('Event added: '+name+', '+nice(ev.date)+(ev.time?' '+t12(ev.time):''));$('#rsw').innerHTML=`<div id="rstrip"><span>${esc(name)} · ${esc(nice(ev.date))}${ev.time?' '+esc(t12(ev.time)):''}</span><button type="button" data-a="evedit" data-id="${esc(ev.id)}">Edit / add details</button><button type="button" data-a="evrem" data-id="${esc(ev.id)}">Remind me</button><button type="button" data-a="caprx" aria-label="Dismiss">✕</button></div>`;return}
+  if(capKind==='person'){const o=tlParse(v);const ids=namesIn(o.text);$('#capIn').value='';if(!o.text)return;if(ids.length)tlSave(ids,o);else{tlPend=o;stripMsg(`<span>Whose timeline?</span>${people().map(p=>`<button type="button" data-a="tlwho" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('')}`)}return}
+  if(capKind==='task'){put('tasks',{id:uid(),title:v,due:'',done:false,created:Date.now()});toast('Added to your to-do list')}
+  else{if(smartCap(v)){$('#capIn').value='';return}put('inbox',{id:uid(),text:v,created:Date.now()});toast('Saved to Notes')}
+  $('#rsw').innerHTML='';
+  $('#capIn').value=''};
+
+const groups=()=>Object.values(S.data.people).filter(p=>p.kind==='group').sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+const groupOf=id=>groups().filter(g=>(g.members||[]).includes(id));
+const people=()=>Object.values(S.data.people).filter(p=>p.kind!=='group').sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+const RAV=[];
+function addStarter(){return 0}
+const tasks=()=>Object.values(S.data.tasks);
+const pname=id=>S.data.people[id]?.name||'';
+function nextYearly(s){if(!s)return null;const p=String(s).split('-');const m=+p[1],d=+p[2];if(!m||!d)return null;const t=parse(today());let n=new Date(t.getFullYear(),m-1,d);if(n<t)n=new Date(t.getFullYear()+1,m-1,d);return ymd(n)}
+function upcoming(days){const out=[];for(const p of people()){
+  const b=nextYearly(p.birthday);if(b&&dayDiff(b)<=days){const y=+String(p.birthday).slice(0,4);out.push({date:b,p,kind:'bd',label:'Birthday'+(y>1900?' · turns '+(parse(b).getFullYear()-y):'')})}
+  for(const x of p.dates||[]){const n=nextYearly(x.date);if(n&&dayDiff(n)<=days)out.push({date:n,p,kind:'date',label:x.label||'Date'})}
+  for(const x of p.patrons||[]){const n=nextYearly(x.date);if(n&&dayDiff(n)<=days)out.push({date:n,p,label:'Patron saint: '+(x.name||'')})}
+  for(const x of p.appts||[])if(x.next&&dayDiff(x.next)>=0&&dayDiff(x.next)<=days)out.push({date:x.next,p,label:(x.name||'Appointment')+(x.time?' · '+t12(x.time):'')});
+  for(const x of p.events||[])if(x.date&&dayDiff(x.date)>=0&&dayDiff(x.date)<=days)out.push({date:x.date,p,label:x.name||'Event'})}
+  return out.sort((a,b)=>a.date.localeCompare(b.date))}
+function followDue(p){if(p.follow&&dayDiff(p.follow)<=0)return'Follow-up '+nice(p.follow).toLowerCase();
+  if(p.every){const last=p.last||'';if(!last)return'Nothing written down yet';const due=dayDiff(last)+(+p.every);if(due<=0)return'Last talked '+nice(last)}return''}
+/* ---------- Catholic calendar (Roman rite, US customs) ---------- */
+const GRC=`0102M Sts. Basil the Great and Gregory Nazianzen
+0103O Most Holy Name of Jesus
+0104M St. Elizabeth Ann Seton
+0105M St. John Neumann
+0106O St. André Bessette
+0107O St. Raymond of Penyafort
+0113O St. Hilary
+0117M St. Anthony, Abbot
+0120O St. Fabian; St. Sebastian
+0121M St. Agnes
+0123O St. Vincent; St. Marianne Cope
+0124M St. Francis de Sales
+0125F Conversion of St. Paul
+0126M Sts. Timothy and Titus
+0127O St. Angela Merici
+0128M St. Thomas Aquinas
+0131M St. John Bosco
+0202L Presentation of the Lord
+0203O St. Blaise; St. Ansgar
+0205M St. Agatha
+0206M St. Paul Miki and companions
+0208O St. Jerome Emiliani; St. Josephine Bakhita
+0210M St. Scholastica
+0211O Our Lady of Lourdes
+0214M Sts. Cyril and Methodius
+0217O Seven Holy Founders of the Servite Order
+0221O St. Peter Damian
+0222F Chair of St. Peter
+0223M St. Polycarp
+0227O St. Gregory of Narek
+0303O St. Katharine Drexel
+0304O St. Casimir
+0307M Sts. Perpetua and Felicity
+0308O St. John of God
+0309O St. Frances of Rome
+0317O St. Patrick
+0318O St. Cyril of Jerusalem
+0319S St. Joseph
+0323O St. Turibius of Mogrovejo
+0325S Annunciation of the Lord
+0402O St. Francis of Paola
+0404O St. Isidore
+0405O St. Vincent Ferrer
+0407M St. John Baptist de la Salle
+0411M St. Stanislaus
+0413O St. Martin I
+0421O St. Anselm
+0423O St. George; St. Adalbert
+0424O St. Fidelis of Sigmaringen
+0425F St. Mark
+0428O St. Peter Chanel; St. Louis Grignion de Montfort
+0429M St. Catherine of Siena
+0430O St. Pius V
+0501O St. Joseph the Worker
+0502M St. Athanasius
+0503F Sts. Philip and James
+0510O St. Damien of Molokai
+0512O Sts. Nereus and Achilleus; St. Pancras
+0513O Our Lady of Fatima
+0514F St. Matthias
+0515O St. Isidore the Farmer
+0518O St. John I
+0520O St. Bernardine of Siena
+0521O St. Christopher Magallanes and companions
+0522O St. Rita of Cascia
+0525O St. Bede; St. Gregory VII; St. Mary Magdalene de' Pazzi
+0526M St. Philip Neri
+0527O St. Augustine of Canterbury
+0531F Visitation of Mary
+0601M St. Justin
+0602O Sts. Marcellinus and Peter
+0603M St. Charles Lwanga and companions
+0605M St. Boniface
+0606O St. Norbert
+0609O St. Ephrem
+0611M St. Barnabas
+0613M St. Anthony of Padua
+0619O St. Romuald
+0621M St. Aloysius Gonzaga
+0622O St. Paulinus of Nola; Sts. John Fisher and Thomas More
+0624S Nativity of St. John the Baptist
+0627O St. Cyril of Alexandria
+0628M St. Irenaeus
+0629S Sts. Peter and Paul
+0630O First Martyrs of the Church of Rome
+0701O St. Junípero Serra
+0703F St. Thomas
+0704O Independence Day (US)
+0705O St. Anthony Zaccaria; St. Elizabeth of Portugal
+0706O St. Maria Goretti
+0709O St. Augustine Zhao Rong and companions
+0711M St. Benedict
+0713O St. Henry
+0714M St. Kateri Tekakwitha
+0715M St. Bonaventure
+0716O Our Lady of Mount Carmel
+0718O St. Camillus de Lellis
+0720O St. Apollinaris
+0721O St. Lawrence of Brindisi
+0722F St. Mary Magdalene
+0723O St. Bridget
+0724O St. Sharbel Makhluf
+0725F St. James
+0726M Sts. Joachim and Anne
+0729M Sts. Martha, Mary and Lazarus
+0730O St. Peter Chrysologus
+0731M St. Ignatius of Loyola
+0801M St. Alphonsus Liguori
+0802O St. Eusebius of Vercelli; St. Peter Julian Eymard
+0804M St. John Vianney
+0805O Dedication of the Basilica of St. Mary Major
+0806L Transfiguration of the Lord
+0807O Sts. Sixtus II and companions; St. Cajetan
+0808M St. Dominic
+0809O St. Teresa Benedicta of the Cross
+0810F St. Lawrence
+0811M St. Clare
+0812O St. Jane Frances de Chantal
+0813O Sts. Pontian and Hippolytus
+0814M St. Maximilian Kolbe
+0816O St. Stephen of Hungary
+0819O St. John Eudes
+0820M St. Bernard
+0821M St. Pius X
+0822M Queenship of Mary
+0823O St. Rose of Lima
+0824F St. Bartholomew
+0825O St. Louis; St. Joseph Calasanz
+0827M St. Monica
+0828M St. Augustine
+0829M Passion of St. John the Baptist
+0903M St. Gregory the Great
+0908F Nativity of Mary
+0909M St. Peter Claver
+0912O Most Holy Name of Mary
+0913M St. John Chrysostom
+0914L Exaltation of the Holy Cross
+0915M Our Lady of Sorrows
+0916M Sts. Cornelius and Cyprian
+0917O St. Robert Bellarmine; St. Hildegard of Bingen
+0919O St. Januarius
+0920M Sts. Andrew Kim Tae-gon, Paul Chong Ha-sang and companions
+0921F St. Matthew
+0923M St. Pius of Pietrelcina (Padre Pio)
+0926O Sts. Cosmas and Damian
+0927M St. Vincent de Paul
+0928O St. Wenceslaus; St. Lawrence Ruiz and companions
+0929F Sts. Michael, Gabriel and Raphael
+0930M St. Jerome
+1001M St. Thérèse of the Child Jesus
+1002M Guardian Angels
+1004M St. Francis of Assisi
+1005O St. Faustina Kowalska; Bl. Francis Xavier Seelos
+1006O St. Bruno; Bl. Marie Rose Durocher
+1007M Our Lady of the Rosary
+1009O St. Denis and companions; St. John Leonardi
+1011O St. John XXIII
+1014O St. Callistus I
+1015M St. Teresa of Jesus (of Ávila)
+1016O St. Hedwig; St. Margaret Mary Alacoque
+1017M St. Ignatius of Antioch
+1018F St. Luke
+1019M Sts. Isaac Jogues, John de Brébeuf and companions
+1020O St. Paul of the Cross
+1022O St. John Paul II
+1023O St. John of Capistrano
+1024O St. Anthony Mary Claret
+1028F Sts. Simon and Jude
+1103O St. Martin de Porres
+1104M St. Charles Borromeo
+1109L Dedication of the Lateran Basilica
+1110M St. Leo the Great
+1111M St. Martin of Tours
+1112M St. Josaphat
+1113M St. Frances Xavier Cabrini
+1115O St. Albert the Great
+1116O St. Margaret of Scotland; St. Gertrude
+1117M St. Elizabeth of Hungary
+1118O Dedication of the Basilicas of Sts. Peter and Paul; St. Rose Philippine Duchesne
+1121M Presentation of Mary
+1122M St. Cecilia
+1123O St. Clement I; St. Columban; Bl. Miguel Agustín Pro
+1124M St. Andrew Dung-Lac and companions
+1125O St. Catherine of Alexandria
+1130F St. Andrew
+1203M St. Francis Xavier
+1204O St. John Damascene
+1206O St. Nicholas
+1207M St. Ambrose
+1209O St. Juan Diego
+1211O St. Damasus I
+1212F Our Lady of Guadalupe
+1213M St. Lucy
+1214M St. John of the Cross
+1221O St. Peter Canisius
+1223O St. John of Kanty
+1226F St. Stephen
+1227F St. John, Apostle
+1228F Holy Innocents
+1229O St. Thomas Becket
+1231O St. Sylvester I`;
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);return new Date(y,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1)}
+const dadd=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+function churchYear(y){const E=easter(y),o=[],add=(d,name,kind,note)=>o.push({date:ymd(d),name,kind,note:note||''});
+  const hdo=(m,d,name)=>{const x=new Date(y,m-1,d),wd=x.getDay();add(x,name,'solemnity',wd===6||wd===1?'Holy day, but no obligation in the US this year (falls on a '+(wd===6?'Saturday':'Monday')+')':'Holy day of obligation (US)')};
+  hdo(1,1,'Mary, Mother of God');hdo(8,15,'Assumption of Mary');hdo(11,1,'All Saints');o[o.length-1].note='Hallowtide · '+o[o.length-1].note;add(new Date(y,9,31),'All Hallows\' Eve','observance','Hallowtide begins');
+  const ic=new Date(y,11,8);add(ic.getDay()===0?new Date(y,11,9):ic,'Immaculate Conception','solemnity',ic.getDay()===0?'Moved to Monday because Dec 8 is a Sunday; no obligation':'Holy day of obligation (US)');
+  add(new Date(y,11,25),'Christmas','solemnity','Holy day of obligation');
+  const ep=new Date(y,0,2);while(ep.getDay())ep.setDate(ep.getDate()+1);add(ep,'Epiphany','solemnity','Celebrated on Sunday in the US');
+  add(ep.getDate()>=7?dadd(ep,1):dadd(ep,7),'Baptism of the Lord','feast');
+  const G0=o.length,lentS=+dadd(E,-46),lentE=+dadd(E,-3),trid=[+dadd(E,-7),+dadd(E,7)],ashW=+dadd(E,-46);
+  for(const line of GRC.split('\n')){const m=+line.slice(0,2),d=+line.slice(2,4),r=line[4],name=line.slice(6);const x=new Date(y,m-1,d),t=+x;
+    if(t>=trid[0]&&t<=trid[1]){ /* Palm Sunday through the Easter octave: no memorials or feasts; solemnities move */
+      if(r==='S'){if(line.slice(0,4)==='0319')add(dadd(E,-8),name,'solemnity','Solemnity, moved from Holy Week');else add(dadd(E,8),name,'solemnity','Solemnity, moved after the Easter octave')}
+      continue}
+    if(t===ashW&&r!=='S')continue; /* Ash Wednesday outranks memorials */
+    if(!x.getDay()&&r!=='L'&&r!=='S')continue; /* Sunday outranks feasts of saints */
+    if(r==='S'&&!x.getDay()&&t>=lentS&&t<lentE){add(dadd(x,1),name,'solemnity','Solemnity, moved to Monday');continue}
+    const inLent=t>=lentS&&t<lentE,late=m===12&&d>=17&&d<=24;
+    add(x,name,{S:'solemnity',L:'feast',F:'feast',M:inLent||late?'optional':'memorial',O:'optional'}[r],{S:'Solemnity',L:'Feast of the Lord',F:'Feast',M:inLent?'Commemoration during Lent':late?'Optional memorial':'Memorial',O:'Optional memorial'}[r])}
+  add(new Date(y,10,2),'All Souls','commemoration','Hallowtide · Commemoration of All the Faithful Departed');
+  add(dadd(E,50),'Mary, Mother of the Church','memorial','Memorial');add(dadd(E,69),'Immaculate Heart of Mary','memorial','Memorial');
+  const j22=new Date(y,0,22);add(j22.getDay()?j22:new Date(y,0,23),'Day of Prayer for the Unborn','observance','US day of penance and prayer');
+  const tg=new Date(y,10,1);while(tg.getDay()!==4)tg.setDate(tg.getDate()+1);add(dadd(tg,21),'Thanksgiving Day (US)','observance','');
+  for(let i=G0;i<o.length;i++)if(o[i].name!=='All Souls')o[i].grc=true;
+  add(dadd(E,-46),'Ash Wednesday','season','Fast and abstinence; Lent begins');add(dadd(E,-21),'Laetare Sunday','sunday');add(dadd(E,-7),'Palm Sunday','sunday');
+  add(dadd(E,-3),'Holy Thursday','triduum','Paschal Triduum begins with the evening Mass of the Lord\'s Supper');add(dadd(E,-2),'Good Friday','triduum','Paschal Triduum · Fast and abstinence');add(dadd(E,-1),'Holy Saturday','triduum','Paschal Triduum · Easter Vigil tonight');
+  add(E,'Easter Sunday','solemnity','Paschal Triduum ends with Evening Prayer');add(dadd(E,7),'Divine Mercy Sunday','sunday');add(dadd(E,42),'Ascension','solemnity','Sunday in most US dioceses (Thursday in some)');
+  add(dadd(E,49),'Pentecost','solemnity');add(dadd(E,56),'Holy Trinity','solemnity');add(dadd(E,63),'Corpus Christi','solemnity','Celebrated on Sunday in the US');add(dadd(E,68),'Sacred Heart of Jesus','solemnity');
+  const a1=new Date(y,10,27);while(a1.getDay())a1.setDate(a1.getDate()+1);
+  add(dadd(a1,-7),'Christ the King','solemnity');add(a1,'First Sunday of Advent','sunday','New church year begins');add(dadd(a1,14),'Gaudete Sunday','sunday');
+  const emb=(w,why)=>[[0,'Wednesday'],[2,'Friday'],[3,'Saturday']].forEach(([k,dn])=>add(dadd(w,k),'Ember '+dn,'ember',why+' · traditional day of fasting and prayer'));
+  const wedAfter=(m,d)=>{const x=new Date(y,m-1,d+1);while(x.getDay()!==3)x.setDate(x.getDate()+1);return x};
+  emb(dadd(E,-39),'Lent Ember Days');emb(dadd(E,52),'Pentecost Ember Days');emb(wedAfter(9,14),'September Ember Days');emb(wedAfter(12,13),'Advent Ember Days');
+  let hf=null;for(let d=26;d<=31;d++){const x=new Date(y,11,d);if(!x.getDay()){hf=x;break}}add(hf||new Date(y,11,30),'Holy Family','feast');
+  return o}
+function churchDays(from,days){const y=parse(from).getFullYear(),all=[...churchYear(y-1),...churchYear(y),...churchYear(y+1)];return all.filter(x=>dayDiff(x.date)>=dayDiff(from)&&dayDiff(x.date)<=dayDiff(from)+days).sort((a,b)=>a.date.localeCompare(b.date))}
+function season(dstr){const d=parse(dstr),y=d.getFullYear(),E=easter(y),t=+d;
+  const a1=y=>{const x=new Date(y,10,27);while(x.getDay())x.setDate(x.getDate()+1);return x};
+  const ep=new Date(y,0,2);while(ep.getDay())ep.setDate(ep.getDate()+1);const bap=ep.getDate()>=7?dadd(ep,1):dadd(ep,7);
+  if(t>=+a1(y)&&t<+new Date(y,11,25))return['Advent','#6b3fa0'];
+  if(t>=+new Date(y,11,25)||t<=+bap)return['Christmas season','#c9a227'];
+  if(t>=+dadd(E,-46)&&t<+dadd(E,-3))return['Lent'+(d.getDay()===5?' · Friday: no meat':''),'#6b3fa0'];
+  if(t>=+dadd(E,-3)&&t<+E)return['Easter Triduum','#b3261e'];
+  if(t>=+E&&t<=+dadd(E,49))return['Easter season','#c9a227'];
+  return['Ordinary Time','#2e7d32']}
+const ORIG=new Set(["All Hallows' Eve",'Presentation of the Lord','St. Patrick','St. Joseph','Annunciation of the Lord','Nativity of St. John the Baptist','Sts. Peter and Paul','Transfiguration of the Lord','Exaltation of the Holy Cross','St. Francis of Assisi','All Souls','Our Lady of Guadalupe']);
+const ORD=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
+const ROM=['I','II','III','IV'];
+/* the day as the Liturgy of the Hours names it, and its psalter week */
+function lothDay(dstr){const d=parse(dstr),y=d.getFullYear(),E=easter(y),t=+d,DOW=d.toLocaleDateString('en-US',{weekday:'long'}),sun=!d.getDay();
+  const wk=(start,n0=1)=>Math.floor((t-+start)/6048e5)+n0,ps=n=>'Psalter Week '+ROM[(n-1)%4];
+  const a1=yy=>{const x=new Date(yy,10,27);while(x.getDay())x.setDate(x.getDate()+1);return x};
+  const ep=new Date(y,0,2);while(ep.getDay())ep.setDate(ep.getDate()+1);const bap=ep.getDate()>=7?dadd(ep,1):dadd(ep,7),bapSun=bap.getDay()?ep:bap;
+  const L1=dadd(E,-42),CK=dadd(a1(y),-7);
+  if(t>=+a1(y)&&t<+new Date(y,11,25)){const n=wk(a1(y));if(!sun&&d.getMonth()===11&&d.getDate()>=17)return[`${DOW}, December ${d.getDate()}`,ps(n)];return[sun?`${ORD(n)} Sunday of Advent`:`${DOW} of the ${ORD(n)} Week of Advent`,ps(n)]}
+  if(t>=+new Date(y,11,25)||t<=+new Date(y,0,1))return[d.getMonth()===11&&d.getDate()===25?'The Nativity of the Lord':d.getMonth()===0?'Octave Day of Christmas':`${ORD(d.getDate()-24)} Day in the Octave of Christmas`,'Proper of the season'];
+  if(t<=+bap)return[`${DOW} of Christmas Time, January ${d.getDate()}`,'Proper of the season'];
+  if(t<+dadd(E,-46)){const n=wk(bapSun);return[sun?`${ORD(n)} Sunday in Ordinary Time`:`${DOW} of the ${ORD(n)} Week in Ordinary Time`,ps(n)]}
+  if(t<+L1)return[t===+dadd(E,-46)?'Ash Wednesday':`${DOW} after Ash Wednesday`,ps(4)];
+  if(t<+dadd(E,-3)){const n=wk(L1);if(n===6)return[sun?'Palm Sunday of the Passion of the Lord':`${DOW} of Holy Week`,ps(2)];return[sun?`${ORD(n)} Sunday of Lent`:`${DOW} of the ${ORD(n)} Week of Lent`,ps(n)]}
+  if(t<+E)return[['Holy Thursday','Good Friday of the Passion of the Lord','Holy Saturday'][Math.round((t-+dadd(E,-3))/864e5)],'Proper of the season'];
+  if(t<=+dadd(E,49)){const n=wk(E);if(t===+dadd(E,49))return['Pentecost Sunday','Proper of the season'];if(n===1)return[sun?'Easter Sunday':`${DOW} within the Octave of Easter`,ps(1)];return[sun?`${ORD(n)} Sunday of Easter`:`${DOW} of the ${ORD(n)} Week of Easter`,ps(n)]}
+  const n=34-Math.round((+CK-+dadd(d,-d.getDay()))/6048e5);return[sun?`${ORD(n)} Sunday in Ordinary Time`:`${DOW} of the ${ORD(n)} Week in Ordinary Time`,ps(n)]}
+const showMajor=x=>!x.grc||ORIG.has(x.name);
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function churchGuess(text){const t=String(text||'');if(!/\b(st|sts|saint|saints|feast|memorial|solemnity|blessed|bl|our lady)\b\.?/i.test(t))return null;
+  let m=t.match(/\b(?:on\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\b/i),mo,d;
+  if(m){d=+m[1];mo=MON.indexOf(m[2].toLowerCase().slice(0,3))}
+  else if(m=t.match(/\b(?:on\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/i)){mo=MON.indexOf(m[1].toLowerCase().slice(0,3));d=+m[2]}
+  else if(m=t.match(/\b(?:on\s+)?(\d{1,2})\/(\d{1,2})\b/)){mo=+m[1]-1;d=+m[2]}
+  if(m==null||mo<0||!(d>=1&&d<=31))return null;
+  const date=nextYearly('2000-'+pad(mo+1)+'-'+pad(d));
+  const name=t.replace(m[0],' ').replace(/\bthis is a test\b/ig,' ').replace(/^\s*(please\s+)?(add|remember|note)\b/i,' ').replace(/\s+/g,' ').replace(/^[\s,.:;-]+|[\s,.:;-]+$/g,'');
+  return {name:name.charAt(0).toUpperCase()+name.slice(1),date}}
+function feastSheet(f){cur={k:'feast',o:f};open(`<div class="sh"><h3>${S.data.feasts[f.id]?'Liturgical calendar day':'Add to liturgical calendar'}</h3><button class="ghost" data-a="close">Close</button></div>
+ <label for="fN">Name</label><input id="fN" value="${esc(f.name||'')}">
+ <div class="two"><div><label for="fD">Date</label><input id="fD" type="date" value="${esc(f.date||'')}"></div><div><label for="fY">Repeats</label><select id="fY"><option value="1" ${f.yearly!==false?'selected':''}>Every year</option><option value="0" ${f.yearly===false?'selected':''}>Only this once</option></select></div></div>
+ <label for="fX">Note (rank, parish, why it matters)</label><input id="fX" value="${esc(f.note||'')}">
+ <div class="acts"><button class="pri" data-a="savefeast">Save</button>${S.data.feasts[f.id]?'<button class="ghost" data-a="delfeast">Delete</button>':''}</div>`)}
+function patronDays(from,days){const out=[];for(const x of (typeof MINE_==='function'?MINE_():MINE)){const n=nextYearly(x.date);if(n&&dayDiff(n)>=dayDiff(from)&&dayDiff(n)<=dayDiff(from)+days)out.push({date:n,name:x.name,who:'\u0001'})}for(const p of Object.values(S.data.people))for(const x of p.patrons||[]){const n=nextYearly(x.date);if(n&&dayDiff(n)>=dayDiff(from)&&dayDiff(n)<=dayDiff(from)+days)out.push({date:n,name:x.name,who:p.name})}
+  const m={};for(const x of out){const k=x.date+'|'+x.name;(m[k]??={date:x.date,name:x.name,who:[]}).who.push(x.who)}return Object.values(m).map(x=>({date:x.date,name:x.name,kind:'patron',note:x.who.length===1&&x.who[0]==='\u0001'?'Your patron saint':'Patron of '+x.who.map(w=>w==='\u0001'?'you':w).join(' and ')}))}
+const saintKey=n=>String(n||'').toLowerCase().replace(/^sts?\.\s*/,'').replace(/[(),].*$/,'').split(/\s+(of|the)\s+/)[0].trim();
+const samePatron=(x,ps)=>ps.some(p=>{const a=saintKey(x.name),bs=[saintKey(p.name),...((String(p.name).match(/\(([^)]*)\)/)||[])[1]?[saintKey(String(p.name).match(/\(([^)]*)\)/)[1])]:[])];return a&&bs.some(b=>b&&(a.startsWith(b)||b.startsWith(a)))});
+const MARTYR=/martyr|stein|benedicta|moses the (black|strong)|lucy|agnes|agatha|stephen|lawrence|cecilia|ignatius of antioch|polycarp|thomas more|john fisher|maximilian|kolbe|perpetua|felicity|sebastian|maria goretti|isaac jogues|andrew kim|paul miki|charles lwanga|thomas becket|boniface|apostle|evangelist/i;
+const vest=x=>/john the (apostle|evangelist)|\bst\.? john,? apostle/i.test(x.name)?'white':(x.color||(MARTYR.test(x.name)?'red':'white'));
+const feastPill=(x,short)=>{const c=vest(x);return `<span class="pill feast" title="${c==='red'?'Red vestments: martyr':'White vestments: saint, not a martyr'}"><i class="vdot ${c}"></i>✠ Feast${short?'':' · '+esc(x.name)}</span>`};
+function customDays(from,days){return Object.values(S.data.feasts).map(f=>({f,d:f.yearly===false?f.date:nextYearly(f.date)})).filter(x=>x.d&&dayDiff(x.d)>=dayDiff(from)&&dayDiff(x.d)<=dayDiff(from)+days).map(x=>({date:x.d,name:x.f.name,kind:'patron',note:x.f.note||'Added by you',fid:x.f.id}))}
+function churchCard(){const t=today(),[sn,col]=season(t),[ld,pw]=lothDay(t),list=[...churchDays(t,21),...patronDays(t,45),...customDays(t,45)].sort((a,b)=>a.date.localeCompare(b.date)),
+  patT=list.filter(x=>x.date===t&&x.kind==='patron'),now=list.filter(x=>x.date===t&&x.kind!=='optional'&&x.kind!=='patron'&&!samePatron(x,patT)),optT=list.filter(x=>x.date===t&&x.kind==='optional'&&!samePatron(x,patT)),next=[...list.filter(x=>x.date!==t&&x.kind!=='patron'&&showMajor(x)&&dayDiff(x.date)<=21).slice(0,6),...list.filter(x=>x.date!==t&&x.kind==='patron')].sort((a,b)=>a.date.localeCompare(b.date));
+  return `<h2>Liturgical Calendar</h2><div class="lc" style="margin-bottom:8px;background:color-mix(in srgb,${col} 14%,var(--card));border-color:color-mix(in srgb,${col} 45%,var(--line))"><div><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${col};margin-right:8px;vertical-align:middle"></span><b>${esc(sn)}</b></div>
+  <div style="margin-top:6px">${esc(ld)}</div>
+  ${patT.map(x=>`<div style="margin-top:8px">${feastPill(x)}<div class="s">${esc(x.note)} · keep as a feast</div></div>`).join('')}
+  ${now.map(x=>`<div class="s" style="margin-top:6px">${showMajor(x)?'Today: ':'Office of '}${esc(x.name)}${x.note?' · '+esc(x.note):''}</div>`).join('')}${optT.length?`<div class="opt">Optional: ${optT.map(x=>esc(x.name)).join('; ')}</div>`:''}${now.some(x=>x.kind==='ember')?'<div class="s" style="margin-top:4px"><b>Fast today · no snacking between meals</b></div>':''}${(()=>{const tm=dShift(t,1),[tld,tpw]=lothDay(tm),pt=patronDays(tm,0).filter(x=>x.date===tm).map(x=>({name:x.name,note:x.note,kind:'patron'})),tc0=[...churchDays(tm,0).filter(x=>x.date===tm&&!samePatron(x,pt)),...customDays(tm,0).filter(x=>x.date===tm)],tc=[...pt,...tc0.filter(x=>x.kind!=='optional')],to=tc0.filter(x=>x.kind==='optional'),ep1=!parse(tm).getDay()||tc.some(x=>x.kind==='solemnity');
+    return `<div class="tmrw"><b>Tomorrow</b> · ${tc.length?tc.map(x=>(x.kind==='patron'?feastPill(x,1)+' ':'')+esc(x.name)+(x.note?' <span class="muted">('+esc(x.note)+')</span>':'')).join('; '):esc(tld)}${to.length?`<div class="opt">Optional: ${to.map(x=>esc(x.name)).join('; ')}</div>`:''}<div class="s">${tc.length?esc(tld):''}${ep1?(tc.length?' · ':'')+'Evening Prayer I tonight':''}</div>${tc.some(x=>x.kind==='ember')?'<div class="s"><b>Fast tomorrow · no snacking</b></div>':''}</div>`})()}</div>
+  ${next.map(x=>`<div class="row" ${x.fid?`data-a="feast" data-id="${esc(x.fid)}" style="cursor:pointer"`:''}><div class="t"><div>${esc(x.name)}</div>${x.note?`<div class="s">${esc(x.note)}</div>`:''}</div><span class="pill ${dayDiff(x.date)<=7?'hot':''}">${esc(nice(x.date))}</span></div>`).join('')}`}
+/* ---------- views ---------- */
+const ROUTES=['today','search','notes','todo','people','prayer','meals','readwatch','shopping','backup'];
+let route='today',tFilter='open',pq='';
+function setRoute(){const h=location.hash.slice(1);route=ROUTES.includes(h)?h:'today';document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});render()}
+addEventListener('hashchange',setRoute);
+
+function taskRow(t){const late=t.due&&!t.done&&dayDiff(t.due)<0,soon=t.due&&!t.done&&dayDiff(t.due)<=1;
+  return `<div class="row ${t.done?'done':''}"><button class="chk" data-a="tog" data-id="${esc(t.id)}" aria-pressed="${!!t.done}" aria-label="Mark done"></button>
+  <div class="t" data-a="task" data-id="${esc(t.id)}" style="cursor:pointer"><div>${esc(t.title)}</div><div class="s">${t.due?`<span class="pill ${late?'late':soon?'hot':''}">${esc(nice(t.due))}</span>`:''}${t.person&&pname(t.person)?`<span class="pill">${esc(pname(t.person))}</span>`:''}${t.notes?esc(String(t.notes).slice(0,60)):''}</div></div></div>`}
+
+/* ---------- small month calendar on Today ---------- */
+let calM='',calSel='';
+function calItems(from,n){const m={},add=(d,t)=>{(m[d]??=[]).push(t)};const to=d=>dayDiff(d)>=dayDiff(from)&&dayDiff(d)<dayDiff(from)+n;
+  const y=parse(from).getFullYear(),mmdd=s=>String(s||'').slice(5),yr=[y-1,y,y+1];
+  const yearly=(s,label)=>{if(!mmdd(s)||mmdd(s).length<5)return;for(const yy of yr){const d=yy+'-'+mmdd(s);if(to(d))add(d,label)}};
+  for(const t of tasks())if(!t.done&&t.due&&to(t.due))add(t.due,'To-do: '+t.title);
+  for(const e of evList())if(e.date&&to(e.date))add(e.date,e.name+(e.time?' · '+t12(e.time):''));
+  for(const p of people()){yearly(p.birthday,p.name+"'s birthday");for(const x of p.dates||[])yearly(x.date,p.name+': '+(x.label||'Date'));for(const x of p.patrons||[])yearly(x.date,x.name+' (patron of '+p.name+')');
+    for(const a of p.appts||[])if(a.next&&to(a.next))add(a.next,p.name+': '+(a.name||'Appointment'));for(const e of p.events||[])if(e.date&&to(e.date))add(e.date,p.name+': '+(e.name||'Event'))}
+  for(const x of churchDays(from,n-1))if(x.kind!=='optional'&&showMajor(x))add(x.date,x.name);
+  for(const f of Object.values(S.data.feasts))if(f.yearly===false){if(to(f.date))add(f.date,f.name)}else yearly(f.date,f.name);
+  try{for(const x of (typeof MINE_==='function'?MINE_():MINE))yearly(x.date,x.name+' (your patron saint)')}catch(e){}
+  return m}
+function miniCal(){const t=today(),b=calM?parse(calM):parse(t.slice(0,8)+'01'),y=b.getFullYear(),mo=b.getMonth(),first=new Date(y,mo,1),start=new Date(y,mo,1-first.getDay()),from=ymd(start);
+  const items=calItems(from,42);let cells='';
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const s=ymd(d),it=items[s]||[];
+    cells+=`<button data-a="calday" data-v="${s}" class="${d.getMonth()!==mo?'o ':''}${s===t?'td ':''}${s===calSel?'sel':''}" aria-label="${esc(d.toLocaleDateString(undefined,{month:'long',day:'numeric'})+(it.length?', '+it.length+' thing'+(it.length>1?'s':''):''))}" title="${esc(it.join('\n'))}">${d.getDate()}${it.length?'<i></i>':''}</button>`;if(i===34&&new Date(y,mo+1,0).getDate()+first.getDay()<=35)break}
+  const sel=calSel&&items[calSel];
+  return `<div class="cal"><div class="calh"><button data-a="calmv" data-v="-1" aria-label="Previous month">‹</button><b>${esc(first.toLocaleDateString(undefined,{month:'long',year:'numeric'}))}</b><button data-a="calmv" data-v="1" aria-label="Next month">›</button></div>
+  <div class="calg">${['S','M','T','W','T','F','S'].map(x=>`<span>${x}</span>`).join('')}${cells}</div>
+  ${calSel?`<div class="cald"><b>${esc(parse(calSel).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))}</b>${sel?sel.map(x=>`<div>${esc(x)}</div>`).join(''):'<div class="s">Nothing marked.</div>'}<div><button class="sm" data-a="newevent" style="margin-top:6px">Add an event this day</button></div></div>`:''}</div>`}
+
+function giftCard(){const g=S.data.prefs.note;if(!g||g.closed||!(g.title||g.text))return'';return `<section class="gift"><h2>${esc(g.title)}</h2><p>${esc(g.text)}</p><button class="sm" data-a="giftx">Close this note</button></section>`}
+
+function vToday(){
+  const open=tasks().filter(t=>!t.done);
+  const due=open.filter(t=>t.due&&dayDiff(t.due)<=0).sort((a,b)=>a.due.localeCompare(b.due));
+  const week=open.filter(t=>t.due&&dayDiff(t.due)>0&&dayDiff(t.due)<=7).sort((a,b)=>a.due.localeCompare(b.due));
+  const soon=soonDates(),up=upcoming(30).filter(u=>!(u.kind&&dayDiff(u.date)<=7)),reach=people().map(p=>({p,w:followDue(p)})).filter(x=>x.w);
+  const nIn=Object.keys(S.data.inbox).length;
+  const empty=!open.length&&!people().length&&!nIn&&!evList().length;
+  const start=empty?`<h2>Where to begin</h2><div class="empty"><p style="margin-top:0">Your book is empty, and that is just fine. Two easy first steps:</p><p>1. Type anything into the box at the top and press Save. It waits in <a href="#notes">Notes</a> until you decide what to do with it.</p><p>2. Add the people you care about under <a href="#people">People</a>: birthdays, their kids' names, what they love.</p><p>If someone gave you a welcome file with this book, open it here:</p><button class="pri" data-a="welcome">Open my welcome file</button><input type="file" id="wfF" accept=".json,application/json" hidden></div>`:'';
+  return `${giftCard()}<div class="two"><section class="church"><h2>Calendar</h2>${miniCal()}${churchCard()}</section><section>${start}
+   ${empty?'':`${planFor(today())?`<h2>Tonight's dinner</h2><p><a href="#meals">${esc(planFor(today()).name)}</a></p>`:(new Date().getHours()>=11&&Object.keys(S.data.meals).length?`<p><a href="#meals" data-a="tonight">What can I make for dinner tonight?</a></p>`:'')}${soon.length?`<h2>Birthdays and special days this week</h2>${soon.map(u=>{const k=yKey(u),done=(u.p.alerts||{})[k];return `<div class="row"><div class="av">${esc(initials(u.p.name))}</div><div class="t" data-a="person" data-id="${esc(u.p.id)}" style="cursor:pointer"><div><b>${esc(u.p.name)}</b> · ${esc(u.label)}</div><div class="s"><span class="pill hot">${esc(nice(u.date))}</span>${dayDiff(u.date)>1?'in '+dayDiff(u.date)+' days':''}</div></div>${done?'<span class="s">Alert added</span>':`<button class="sm" data-a="yalert" data-id="${esc(u.p.id)}" data-v="${esc(k)}">Remind me</button>`}</div>`}).join('')}`:''}${prOpen().length?`<p><a href="#prayer">Praying for: ${prOpen().slice(0,4).map(x=>esc(x.text)).join('; ')}${prOpen().length>4?' and '+(prOpen().length-4)+' more':''}</a></p>`:''}<h2>For today</h2>${due.length?due.map(taskRow).join(''):'<p class="muted">Nothing due today.</p>'}
+   ${(()=>{const ev=evList().filter(e=>e.date&&dayDiff(e.date)>=0&&dayDiff(e.date)<=7);return ev.length?`<h2>Events this week</h2>${ev.map(evRow).join('')}`:''})()}
+   ${week.length?`<h2>This week</h2>${week.map(taskRow).join('')}`:''}
+   ${nIn?`<p><a href="#notes">${nIn} note${nIn>1?'s':''} waiting to be sorted</a></p>`:''}${shopCount()?`<p><a href="#shopping">${shopCount()} thing${shopCount()>1?'s':''} on the shopping list</a></p>`:''}`}
+   <h2>Coming up</h2>${up.length?up.map(u=>`<div class="row" data-a="person" data-id="${esc(u.p.id)}" style="cursor:pointer"><div class="av">${esc(initials(u.p.name))}</div><div class="t"><div><b>${esc(u.p.name)}</b> · ${esc(u.label)}</div><div class="s"><span class="pill ${dayDiff(u.date)<=7?'hot':''}">${esc(nice(u.date))}</span>${dayDiff(u.date)>1?'in '+dayDiff(u.date)+' days':''}</div></div></div>`).join(''):(soon.length?'<p class="muted">Nothing else in the next 30 days.</p>':'<p class="muted">No birthdays or special dates in the next 30 days.</p>')}
+   ${reach.length?`<h2>Reach out</h2>${reach.map(x=>`<div class="row" data-a="person" data-id="${esc(x.p.id)}" style="cursor:pointer"><div class="av">${esc(initials(x.p.name))}</div><div class="t"><div><b>${esc(x.p.name)}</b></div><div class="s">${esc(x.w)}</div></div></div>`).join('')}`:''}</section></div>`}
+
+function vNotes(){const it=Object.values(S.data.inbox).sort((a,b)=>b.created-a.created);
+  return `<h2>Notes</h2><p class="muted">Everything you jot down lands here. Keep it, turn it into a to-do, or tuck it under someone in People.</p>${it.length?it.map(i=>`<div class="row" id="n-${esc(i.id)}"><div class="t"><div class="s">${esc(when(i.created))}</div><div style="white-space:pre-wrap">${esc(i.text)}</div>
+   <div class="bar" style="margin:8px 0 0"><button class="sm" data-a="i2t" data-id="${esc(i.id)}">Make a to-do</button><button class="sm" data-a="i2p" data-id="${esc(i.id)}">Save under a person</button>${churchGuess(i.text)?`<button class="sm" data-a="i2c" data-id="${esc(i.id)}">Add to liturgical calendar</button>`:''}<button class="sm ghost" data-a="idel" data-id="${esc(i.id)}">Remove</button></div></div></div>`).join(''):'<div class="empty">No notes waiting. Anything you type in the box at the top shows up here.</div>'}`}
+
+function vTodo(){let ts=tasks();ts=tFilter==='open'?ts.filter(t=>!t.done):ts.filter(t=>t.done);
+  ts.sort((a,b)=>tFilter==='done'?(b.doneAt||0)-(a.doneAt||0):((a.due||'9999')+a.created).localeCompare((b.due||'9999')+b.created));
+  return `<h2>To-do</h2><div class="bar"><button class="pri" data-a="newtask">Add a to-do</button>
+   <button class="sm" data-a="tf" data-v="open" style="${tFilter==='open'?'border-color:var(--blue)':''}">To do</button><button class="sm" data-a="tf" data-v="done" style="${tFilter==='done'?'border-color:var(--blue)':''}">Done</button></div>
+   ${ts.length?ts.map(taskRow).join(''):`<div class="empty">${tFilter==='open'?'All clear. Add a to-do, or pick “To-do” under the box at the top.':'Nothing finished yet.'}</div>`}${tFilter==='open'?evSection():''}`}
+
+function vPeople(){const q=pq.toLowerCase();const ps=people().filter(p=>!q||JSON.stringify(p).toLowerCase().includes(q));const inG=new Set(groups().flatMap(g=>g.members||[]));const loose=ps.filter(p=>q||!inG.has(p.id));
+  const gs=groups().filter(g=>!q||JSON.stringify(g).toLowerCase().includes(q)||(g.members||[]).some(id=>S.data.people[id]&&String(S.data.people[id].name).toLowerCase().includes(q)));
+  return `<h2>People</h2><div class="bar"><input id="pq" placeholder="Search names, favourite things, notes…" value="${esc(pq)}" aria-label="Search people"><button class="pri" data-a="newperson">Add someone</button><button data-a="newgroup">Add a family</button></div>
+  ${gs.length?`<h3 style="margin:16px 0 8px">Families</h3><div class="grid" style="margin-bottom:16px">${gs.map(g=>`<div class="pc grp"><button class="ghost gh" data-a="person" data-id="${esc(g.id)}"><b>${esc(g.name)}</b><span class="muted">${esc(g.rel||'')}</span></button><div class="bar" style="margin-top:8px">${(g.members||[]).map(id=>S.data.people[id]).filter(Boolean).map(m=>`<button class="sm" data-a="person" data-id="${esc(m.id)}">${esc(m.name)}${bringOpen(m).length?` <span class="n" title="Things to bring up">${bringOpen(m).length}</span>`:''}</button>`).join('')}</div></div>`).join('')}</div>${loose.length?'<h3 style="margin:0 0 8px">People</h3>':''}`:''}
+  ${loose.length||gs.length?`<div class="grid">${loose.map(p=>{const b=nextYearly(p.birthday);const w=followDue(p);return `<button class="pc" data-a="person" data-id="${esc(p.id)}"><div style="display:flex;gap:12px;align-items:center"><div class="av">${esc(initials(p.name))}</div><div><b>${esc(p.name)}</b><span class="muted">${esc(p.rel||'')}</span></div></div>
+   <div style="margin-top:8px">${b?`<span class="pill ${dayDiff(b)<=14?'hot':''}">Birthday ${esc(nice(b))}</span>`:''}${w?`<span class="pill late">Reach out</span>`:''}${bringOpen(p).length?`<span class="pill">${bringOpen(p).length} to bring up</span>`:''}</div></button>`}).join('')}</div>`:`<div class="empty">${q?'No one matches that search.':'Add family and friends: birthdays, kids’ names, favourite things, gift ideas.'}</div>`}`}
+
+/* ---------- shopping: supplies at home, and a list that fills itself ---------- */
+let sTab='list';
+const byName=(x,y)=>String(x.name).localeCompare(String(y.name));
+const lowItems=()=>Object.values(S.data.stock).filter(i=>i.have!==''&&i.have!=null&&+i.have<=(+i.low||0)).sort(byName);
+const extras=()=>Object.values(S.data.shop).sort((x,y)=>(x.created||0)-(y.created||0));
+const shopCount=()=>lowItems().length+extras().length;
+const opts=(arr,v)=>{const l=v&&!arr.includes(v)?[...arr,v]:arr;return l.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')};
+function stockRow(i){const has=i.have!==''&&i.have!=null;const st=!has?['Count?','']:+i.have<=0?['Out','late']:+i.have<=(+i.low||0)?['Low','hot']:['Plenty','ok'];
+  return `<div class="row"><div class="t" data-a="stock" data-id="${esc(i.id)}" style="cursor:pointer"><div>${esc(i.name)}</div><div class="s"><span class="pill ${st[1]}">${st[0]}</span>Low at ${esc(i.low||0)}${i.store?' · '+esc(i.store):''}</div></div>
+  <div class="stp"><button data-a="sdec" data-id="${esc(i.id)}" aria-label="One less">−</button><span>${has?esc(i.have):'–'}</span><button data-a="sinc" data-id="${esc(i.id)}" aria-label="One more">+</button></div></div>`}
+function vShopping(){const seg=[['list','Shopping list'],['home','At home']].map(([k,l])=>`<button class="sm" data-a="stab" data-v="${k}" aria-pressed="${sTab===k}">${l}${k==='list'&&shopCount()?' ('+shopCount()+')':''}</button>`).join('');
+  const none=!Object.keys(S.data.stock).length;
+  const seed=none?`<div class="empty" style="margin-bottom:14px">The family's 12 everyday supplies (toilet paper, coffee, milk and more) are ready to add. <button class="pri" data-a="seedstock" style="margin-top:10px">Add them</button></div>`:'';
+  let body='';
+  if(sTab==='home'){const g={};for(const i of Object.values(S.data.stock).sort(byName))(g[i.cat||'Other']??=[]).push(i);
+    body=`<p class="muted">Keep a rough count of what you have. When something drops to its “low at” number, it goes on the shopping list by itself.</p><div class="bar"><button class="pri" data-a="newstock">Add an item</button></div>${Object.keys(g).length?Object.entries(g).sort().map(([c,is])=>`<h2 style="font-size:19px">${esc(c)}</h2>${is.map(stockRow).join('')}`).join(''):'<p class="muted">Nothing here yet.</p>'}`}
+  else{const l=lowItems(),x=extras();
+    body=`<form id="shopF" class="bar" autocomplete="off"><input id="shopIn" placeholder="Add something… birthday candles" aria-label="Add to shopping list"><button class="pri" type="submit">Add</button></form>
+    ${x.map(s=>`<div class="row"><button class="chk" data-a="shopgot" data-id="${esc(s.id)}" aria-label="Got it"></button><div class="t"><div>${esc(s.name)}</div><div class="s">Added ${esc(nice(ymd(new Date(s.created||Date.now()))))}</div></div></div>`).join('')}
+    ${l.length?`<h2 style="font-size:19px">Running low at home</h2>${l.map(stockRow).join('')}<p class="muted">Tap + as you restock and each one leaves the list once you're above its “low at” number.</p>`:''}
+    ${!l.length&&!x.length?'<div class="empty">Nothing to buy. Add things above, or count what you have under At home and low items will show up here.</div>':`<div class="bar" style="margin-top:14px"><button data-a="copyshop">Copy list</button></div>`}`}
+  return `<h2>Shopping</h2><div class="seg" role="group">${seg}</div>${seed}${body}`}
+function stockSheet(i){cur={k:'stock',o:i};open(`<div class="sh"><h3>${S.data.stock[i.id]?esc(i.name):'New item'}</h3><button class="ghost" data-a="close">Close</button></div>
+ <label for="sN">Item</label><input id="sN" value="${esc(i.name||'')}">
+ <div class="two"><div><label for="sH">How many you have</label><input id="sH" type="number" min="0" value="${esc(i.have??'')}"></div><div><label for="sL">Add to the list when down to</label><input id="sL" type="number" min="0" value="${esc(i.low??1)}"></div>
+ <div><label for="sC">Where it lives</label><select id="sC">${opts(SCATS,i.cat||'Household')}</select></div><div><label for="sS">Store</label><input id="sS" value="${esc(i.store||'')}"></div></div>
+ <label for="sX">Notes (brand, size)</label><textarea id="sX">${esc(i.notes||'')}</textarea>
+ <div class="acts"><button class="pri" data-a="savestock">Save</button>${S.data.stock[i.id]?'<button class="ghost" data-a="delstock">Delete</button>':''}</div>`)}
+document.addEventListener('submit',e=>{if(e.target.id!=='shopF')return;e.preventDefault();const v=$('#shopIn').value.trim();if(!v||S.mode==='wait')return;put('shop',{id:uid(),name:v,created:Date.now()});const f=$('#shopIn');if(f){f.value='';f.focus()}});
+
+/* ---------- backups: to a folder she picks (where the browser allows), otherwise to Files / Drive through the share sheet ---------- */
+const BKK='my-book-backup';
+const BK=Object.assign({every:3,last:0,dirty:false,folder:'',snoozed:0},(()=>{try{return JSON.parse(localStorage.getItem(BKK)||'{}')}catch(e){return{}}})());
+function bkSave(){try{localStorage.setItem(BKK,JSON.stringify(BK))}catch(e){}}
+const canFolder='showDirectoryPicker' in window;
+function idb(){return new Promise((ok,no)=>{const q=indexedDB.open('my-book',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function kvGet(k){const d=await idb();return new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}
+async function kvSet(k,v){const d=await idb();return new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>ok()})}
+const bkName=()=>'my-book-backup-'+today()+'.json';
+const bkJSON=()=>JSON.stringify({app:'my-book',v:1,saved:new Date().toISOString(),data:S.data});
+const bkDue=()=>BK.dirty&&Date.now()-BK.last>=BK.every*864e5-36e5;
+function bkDone(where){BK.last=Date.now();BK.dirty=false;BK.snoozed=0;bkSave();$('#bkb').hidden=true;toast('Backed up'+(where?' to '+where:''));if(route==='backup')render()}
+async function bkFolderWrite(ask){const hd=await kvGet('dir');if(!hd)return false;
+  let p=await hd.queryPermission({mode:'readwrite'});if(p!=='granted'&&ask)p=await hd.requestPermission({mode:'readwrite'});if(p!=='granted')return false;
+  const f=await hd.getFileHandle(bkName(),{create:true});const w=await f.createWritable();await w.write(bkJSON());await w.close();return true}
+function appCopy(){const j=JSON.stringify({app:'my-book',v:1,saved:new Date().toISOString(),data:S.data}).replace(/</g,'\\u003c');
+  return APPSRC.replace(/(<script type="application\/json" id="welcome">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+j+b)}
+async function saveOut(name,text,type){const file=new File([text],name,{type});
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:name});return true}catch(e){if(e.name==='AbortError')return false}}
+  const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}
+async function bkShare(){const file=new File([bkJSON()],bkName(),{type:'application/json'});
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:"Common Book backup"});return true}catch(e){if(e.name==='AbortError')return false}}
+  const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=bkName();document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}
+async function bkNow(){try{if(BK.folder&&await bkFolderWrite(true)){bkDone(BK.folder);return}}catch(e){console.warn(e)}
+  if(await bkShare())bkDone('')}
+async function bkCheck(){if(!bkDue()||Date.now()<BK.snoozed)return;
+  if(BK.folder){try{if(await bkFolderWrite(false)){bkDone(BK.folder);return}}catch(e){console.warn(e)}}
+  const days=BK.last?Math.round((Date.now()-BK.last)/864e5):0;
+  $('#bkbT').textContent=BK.last?`Your last backup was ${days<1?'earlier today':days===1?'yesterday':days+' days ago'}. Time to save a fresh copy.`:'Save a backup copy of your book, so nothing is lost if this phone is.';$('#bkb').hidden=false}
+setInterval(bkCheck,30*6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)bkCheck()});
+async function bkPick(){try{const hd=await showDirectoryPicker({id:'my-book',mode:'readwrite',startIn:'documents'});await kvSet('dir',hd);BK.folder=hd.name;bkSave();
+  if(await bkFolderWrite(true))bkDone(hd.name);else render()}catch(e){if(e.name!=='AbortError')toast('That folder could not be used. Try another one.')}}
+function bkMerge(j){const d=j&&(j.data||j);let n=0;for(const col of COLS)for(const o of Object.values(d?.[col]||{})){if(!o||!o.id)continue;const ex=S.data[col][o.id];if(!ex||(o.updated||0)>=(ex.updated||0)){S.data[col][o.id]=o;n++}}saveLocal();render();return n}
+function vBackup(){const days=BK.last?Math.round((Date.now()-BK.last)/864e5):null;
+  return `<h2>Backup</h2><p>Your book is saved inside Chrome on this ${/iPhone|iPad|Android/i.test(navigator.userAgent)?'phone':'device'} only. A backup is a small file you keep somewhere safe, like Google Drive, so you can bring everything back on a new phone or if Chrome is cleared.</p>
+  <div class="lc" style="margin:14px 0"><b>This book lives at</b><div class="s" style="word-break:break-all;margin-top:4px">${esc(decodeURIComponent(location.href.split('#')[0]))}</div><div class="s" style="margin-top:6px">${canStore&&okPlace?(S.persist?'Chrome has agreed to keep your notes safe from automatic clean-up.':'Your notes are saved. Back up now and then to be safe.'):'This is not a safe place to keep your notes. See the yellow box at the top.'}</div><div class="bar" style="margin-top:8px"><button class="sm" data-a="copyaddr">Copy this address</button></div></div>
+  <div class="lc" style="margin:14px 0"><b>Last backup:</b> ${BK.last?esc(days<1?'today':days===1?'yesterday':days+' days ago'):'none yet'}${BK.dirty?' · changes since then':''}<div class="s" style="margin-top:4px">${BK.folder?'Saving to the folder “'+esc(BK.folder)+'”':'You choose where it goes each time (Google Drive, Files…)'}</div></div>
+  <div class="bar"><button class="pri" data-a="bkdo">Back up now</button><button data-a="bkshare">Send a copy to Google Drive</button></div>
+  <label for="bkE">Remind me to back up</label><select id="bkE" style="max-width:320px">${[[1,'Every day'],[3,'Every 3 days'],[7,'Every week']].map(([v,l])=>`<option value="${v}" ${+BK.every===v?'selected':''}>${l}</option>`).join('')}</select>
+  <h2 style="font-size:19px">Where backups go</h2>
+  ${canFolder?`<p>Pick a folder on this phone once (for example a “Book backups” folder in Documents) and backups are saved there by themselves. Chrome may ask you to allow it again now and then.</p><p>That folder lives on this phone, so now and then also tap <b>Send a copy to Google Drive</b> to keep one off the phone.</p><div class="bar"><button data-a="bkpick">${BK.folder?'Choose a different folder':'Choose a backup folder'}</button>${BK.folder?'<button class="ghost" data-a="bkunpick">Stop using the folder</button>':''}</div>`
+   :`<p>When a backup is due, a reminder appears at the top. Tap <b>Back up now</b>, then choose <b>Drive</b> to keep it in Google Drive (or save it to Files, or email it to yourself).</p>`}
+  <h2 style="font-size:19px">Save a copy of the whole app</h2><p>One file with the app and everything in it. Keep it in Google Drive, or open it on another phone or computer in Chrome to pick up where you left off.</p><div class="bar"><button data-a="appcopy">Save a copy of the app</button></div>
+  <h2 style="font-size:19px">Bring back a backup</h2><p class="muted">Pick a backup file. Anything in it is added back; entries you have changed since are kept as they are now.</p>
+  <input type="file" id="bkF" accept=".json,application/json" style="max-width:420px"><p id="bkM" class="muted"></p>`}
+document.addEventListener('change',async e=>{if(e.target.id==='bkE'){BK.every=+e.target.value;bkSave();bkCheck()}
+  if(e.target.id==='wfF'){const f=e.target.files[0];if(!f)return;try{const n=bkMerge(JSON.parse(await f.text()));toast(n?'Welcome! Your book is ready':'That file was empty')}catch(x){toast('That file could not be opened')}}
+  if(e.target.id==='bkF'){const f=e.target.files[0];if(!f)return;try{const n=bkMerge(JSON.parse(await f.text()));toast('Brought back '+n+' entries')}catch(x){$('#bkM').textContent='That file does not look like a backup of this book.'}}});
+
+/* ---------- meals: the family's own dinners, matched against what is in the house ---------- */
+let mTab='make',mFor='Dinner';
+const MT=['Breakfast','Lunch','Dinner'];const mType=m=>m.type||'Dinner';
+const STARTERS=[['Bean and cheese tacos','tortillas, black beans, cheese, lettuce, tomatoes, salsa'],['Spaghetti marinara','spaghetti, pasta sauce, parmesan'],['Mac and cheese','macaroni, cheese, milk, butter'],['Cheese quesadillas','tortillas, cheese, peppers, salsa'],['Grilled cheese and tomato soup','bread, cheese, butter, tomato soup'],['Black bean chili','black beans, kidney beans, canned tomatoes, onion, chili powder'],['Veggie stir fry','tofu, rice, frozen vegetables, soy sauce'],['Baked potatoes','potatoes, cheese, sour cream, butter, broccoli'],['Oatmeal with fruit','oats, milk, bananas, berries','Breakfast'],['Yogurt and granola','yogurt, granola, berries','Breakfast'],['Toast and peanut butter','bread, peanut butter, bananas','Breakfast'],['Cheese and veggie wraps','tortillas, cheese, hummus, spinach, cucumber','Lunch'],['Bean burritos','tortillas, refried beans, cheese, salsa','Lunch'],['Peanut butter and jelly','bread, peanut butter, jelly, apples','Lunch']];
+const norm=x=>String(x||'').trim().toLowerCase();
+const meals=()=>Object.values(S.data.meals).sort(byName);
+const mIngs=m=>(m.ings||[]).map(x=>String(x).trim()).filter(Boolean);
+function haveSet(){const h=new Set((S.data.prefs.pantry?.have||[]).map(norm));for(const i of Object.values(S.data.stock))if(i.have!==''&&i.have!=null&&+i.have>0)h.add(norm(i.name));return h}
+const missing=(m,h)=>mIngs(m).filter(x=>!h.has(norm(x)));
+const planFor=d=>{const p=S.data.plan[d];return p&&S.data.meals[p.meal]?S.data.meals[p.meal]:null};
+function addToShop(list){const on=new Set([...extras().map(s=>norm(s.name)),...lowItems().map(i=>norm(i.name))]);let n=0;
+  for(const x of list)if(!on.has(norm(x))){put('shop',{id:uid(),name:x,created:Date.now()});on.add(norm(x));n++}
+  toast(n?'Added '+n+' to the shopping list':'Already on the shopping list')}
+function mealCard(m,h,acts){const miss=missing(m,h);return `<div class="mc"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b data-a="meal" data-id="${esc(m.id)}" style="cursor:pointer">${esc(m.name)}</b>${m.last?`<span class="s">Made ${esc(nice(m.last))}</span>`:''}</div>
+  <div class="s" style="margin-top:4px">${mIngs(m).map(x=>h.has(norm(x))?esc(x):`<span style="color:var(--blushk);font-weight:700">${esc(x)}</span>`).join(', ')||'No ingredients yet'}</div>
+  ${acts?`<div class="bar" style="margin:10px 0 0"><button class="sm" data-a="mplan" data-id="${esc(m.id)}">Plan it</button>${miss.length?`<button class="sm" data-a="mshop" data-id="${esc(m.id)}">Add ${miss.length} missing to shopping</button>`:''}</div>`:''}</div>`}
+function vMeals(){const seg=[['make','What can I make?'],['plan','Tonight & tomorrow'],['find','New recipe ideas'],['list','Our meals']].map(([k,l])=>`<button class="sm" data-a="mtab" data-v="${k}" aria-pressed="${mTab===k}">${l}</button>`).join('');
+  const ms=meals(),h=haveSet();let body='';
+  const empty=!ms.length&&mTab!=='find'?`<div class="empty" style="margin-bottom:14px">Start with the dinners your family already makes. Add them one by one, or begin with a few common ideas and change them to suit you. <div class="bar" style="margin-top:10px"><button class="pri" data-a="newmeal">Add a meal</button><button data-a="pasterec">Paste a recipe</button><button data-a="mstarters">Add some starter ideas</button></div></div>`:'';
+  if(mTab==='list'){body=`${ms.length?`<div class="bar"><button class="pri" data-a="newmeal">Add a meal</button><button data-a="pasterec">Paste a recipe</button></div>`:''}${ms.map(m=>mealCard(m,h,false)).join('')}${ms.length?'<p class="muted">Tap a meal’s name to change it. Ingredients in pink are not in the house right now.</p>':''}`}
+  else if(mTab==='find'){body=vFind(h)}
+  else if(mTab==='make'){const all=[...new Map(ms.flatMap(mIngs).map(x=>[norm(x),x])).values()].sort((a,b)=>a.localeCompare(b));
+    const scored=ms.filter(m=>mType(m)===mFor).map(m=>({m,n:missing(m,h).length})).filter(x=>mIngs(x.m).length);
+    const ready=scored.filter(x=>!x.n).map(x=>x.m),close=scored.filter(x=>x.n>0&&x.n<=2).sort((a,b)=>a.n-b.n).map(x=>x.m);
+    body=all.length?`<p style="margin:0 0 6px;font-weight:700">What are you making?</p><div class="seg" role="group" aria-label="Which meal" style="margin:0 0 8px">${MT.map(x=>`<button class="sm" data-a="mfor" data-v="${x}" aria-pressed="${mFor===x}">${x}</button>`).join('')}</div><p class="muted" style="margin-bottom:0">Tap what you have right now. Things counted under Shopping › At home are already ticked.</p><div class="chips">${all.map(x=>`<button data-a="have" data-v="${esc(x)}" aria-pressed="${h.has(norm(x))}">${esc(x)}</button>`).join('')}</div><div class="bar"><button class="sm ghost" data-a="haveclr">Clear my ticks</button></div>
+      <h2 style="font-size:20px">Ready to make</h2>${ready.length?ready.map(m=>mealCard(m,h,true)).join(''):'<p class="muted">Nothing yet. Tick more of what you have.</p>'}
+      ${close.length?`<h2 style="font-size:20px">Missing one or two things</h2>${close.map(m=>mealCard(m,h,true)).join('')}`:''}`:'<p class="muted">Add a few meals first, and their ingredients show up here to tick off. Or look under New recipe ideas.</p>'}
+  else{const days=[addDays(0),addDays(1)];const need=[...new Map(days.map(planFor).filter(Boolean).flatMap(m=>missing(m,h)).map(x=>[norm(x),x])).values()];
+    body=`<p class="muted">Settle on dinner for tonight or tomorrow, once you know what you have. Or tap “Plan it” on any meal.</p>${days.map(d=>{const m=planFor(d);return `<div class="wk"><div class="dn">${esc(d===today()?'Tonight':parse(d).toLocaleDateString(undefined,{weekday:'long'}))}<small>${esc(parse(d).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</small></div><div class="bar" style="margin:0;flex-wrap:nowrap"><select data-plan="${d}" aria-label="Dinner for ${esc(d)}"><option value="">Not planned</option>${ms.map(x=>`<option value="${esc(x.id)}" ${m&&m.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>${m&&dayDiff(d)<=0?`<button class="sm" data-a="mmade" data-id="${esc(m.id)}" style="flex:none">${m.last===today()?'Made ✓':'Made it'}</button>`:''}</div></div>`}).join('')}
+    ${need.length?`<div class="lc" style="margin-top:14px"><b>Missing:</b> ${esc(need.join(', '))}<div class="bar" style="margin:10px 0 0"><button class="pri sm" data-a="wkshop">Add to shopping list</button></div></div>`:''}
+    ${ms.length?(()=>{const recent=ms.filter(m=>m.last&&dayDiff(m.last)>-14).sort((a,b)=>b.last.localeCompare(a.last));const fresh=ms.filter(m=>!m.last||dayDiff(m.last)<=-14).slice(0,5);return `${fresh.length?`<p class="muted" style="margin-top:16px">Not made in a while: ${esc(fresh.map(m=>m.name).join(', '))}</p>`:''}${recent.length?`<p class="muted">Made lately: ${recent.map(m=>esc(m.name)+' ('+esc(nice(m.last))+')').join(', ')}</p>`:''}`})():''}`}
+  return `<h2>Meals</h2><div class="seg" role="group">${seg}</div>${empty}${body}`}
+/* ---------- recipe ideas: a vegetarian recipe list downloaded once from TheMealDB (free personal key) and kept on this device ---------- */
+const RK='my-book-recipes',RDB='https://www.themealdb.com/api/json/v1/1/';
+const MEAT=/\b(beef|chicken|pork|bacon|ham|lamb|mutton|veal|sausages?|chorizo|salami|pancetta|prosciutto|pepperoni|turkey|duck|goose|venison|rabbit|fish|salmon|tuna|cod|haddock|mackerel|sardines?|anchov(y|ies)|prawns?|shrimps?|crab|lobster|mussels?|clams?|squid|oysters?|scallops?|gelatine?|lard|suet|mince|minced meat|meat|fish sauce|oyster sauce|worcestershire|bone|stock cube)\b/i;
+const EGG=/\beggs?\b|\begg (yolks?|whites?)\b/i;
+let RS={st:'',n:0,of:0};
+function recipes(){try{return JSON.parse(localStorage.getItem(RK)||'null')}catch(e){return null}}
+async function getRecipes(){if(RS.st==='load')return;RS={st:'load',n:0,of:0};render();
+  try{const cats=['Vegetarian','Pasta','Side','Breakfast','Starter','Miscellaneous'];let ids=[];
+    for(const c of cats){const j=await (await fetch(RDB+'filter.php?c='+encodeURIComponent(c))).json();for(const m of j.meals||[])ids.push([m.idMeal,c])}
+    ids=[...new Map(ids).entries()];RS.of=ids.length;render();const out=[];
+    const one=async([id,c])=>{try{const m=(await (await fetch(RDB+'lookup.php?i='+id)).json()).meals?.[0];if(!m)return;const ings=[];
+      for(let i=1;i<=20;i++){const x=(m['strIngredient'+i]||'').trim();if(x)ings.push(x)}
+      if(ings.some(x=>MEAT.test(x))||MEAT.test(m.strMeal))return;
+      out.push({id,name:m.strMeal,cat:c,area:m.strArea||'',thumb:m.strMealThumb||'',ings,src:m.strSource||'',yt:m.strYoutube||'',steps:String(m.strInstructions||'').slice(0,4000)})}finally{RS.n++;if(RS.n%5===0)render()}};
+    for(let i=0;i<ids.length;i+=4)await Promise.all(ids.slice(i,i+4).map(one));
+    localStorage.setItem(RK,JSON.stringify({at:Date.now(),list:out}));RS.st='';render();toast(out.length+' vegetarian recipes saved on this device')}
+  catch(e){console.warn(e);RS.st='fail';render()}}
+const words=x=>norm(x).replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w.length>2);
+function hasIng(h,x){const k=norm(x);if(h.has(k))return true;const w=words(x);for(const y of h){const yw=words(y);if(yw.length&&yw.every(t=>w.includes(t.replace(/s$/,''))||w.includes(t)||w.includes(t+'s')))return true}return false}
+const PANTRY=/^\s*(salt|pepper|black pepper|salt and pepper|water|oil|olive oil|vegetable oil|sunflower oil|sugar|flour|plain flour|butter)\s*$/i;
+function vFind(h){const pr=S.data.prefs.pantry||{},eggs=pr.eggs!==false,R=recipes();const extra=(pr.extra||'');
+  const all=new Set([...h,...extra.split(',').map(norm).filter(Boolean)]);
+  const ticked=[...all].filter(Boolean);
+  const q='vegetarian recipe '+(eggs?'':'no egg ')+'with '+ticked.slice(0,6).join(' ');
+  let list='';if(R&&R.list){const sc=R.list.filter(r=>eggs||!r.ings.some(x=>EGG.test(x))).map(r=>{const need=r.ings.filter(x=>!PANTRY.test(x));const miss=need.filter(x=>!hasIng(all,x));return {r,miss,have:need.length-miss.length}}).filter(x=>x.have>0||!ticked.length).sort((a,b)=>a.miss.length-b.miss.length||b.have-a.have).slice(0,25);
+    list=sc.length?sc.map(({r,miss,have})=>`<div class="rc"><img src="${esc(r.thumb?r.thumb+'/small':'')}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(r.name)}</b><div class="s">${esc(r.area?r.area+' · ':'')}${miss.length?'Missing '+miss.length+': '+esc(miss.slice(0,6).join(', '))+(miss.length>6?'…':''):'You have everything'}</div>
+      <div class="bar" style="margin:8px 0 0"><button class="sm" data-a="rsee" data-id="${esc(r.id)}">See recipe</button><button class="sm" data-a="rsave" data-id="${esc(r.id)}">Save to our meals</button></div></div></div>`).join(''):'<p class="muted">No matches yet. Tick a few more things you have, or add them in the box above.</p>'}
+  return `<p class="muted">Vegetarian ideas from the internet, matched against what you have. Meat and fish recipes are left out.</p>
+  <div class="bar" style="margin:0 0 10px"><button class="pri" data-a="pasterec">Paste a recipe from the web</button></div>
+  <label for="pxIn">Also in the house (separate with commas)</label><input id="pxIn" value="${esc(extra)}" placeholder="spinach, feta, chickpeas, lemons">
+  <div class="bar" style="margin-top:10px"><label style="display:flex;gap:8px;align-items:center;margin:0;color:var(--ink)"><input type="checkbox" id="pxEgg" ${eggs?'checked':''} style="width:22px;min-height:22px;flex:none"> Include recipes with eggs</label></div>
+  <div class="bar" style="margin-top:6px"><a class="sm" href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none">Search the web</a>
+   ${RS.st==='load'?`<span class="muted">Downloading recipes… ${RS.n} of ${RS.of||'?'}</span>`:`<button class="sm ${R?'ghost':'pri'}" data-a="rget">${R?'Refresh recipe list':'Download recipe ideas'}</button>`}</div>
+  ${RS.st==='fail'?'<p class="muted">The recipe site could not be reached from here. Check the internet connection and try again, or use Search the web.</p>':''}
+  ${R?`<p class="muted">${R.list.length} recipes kept on this phone, from TheMealDB.</p>${list}`:(RS.st?'':'<p class="muted">Tap Download recipe ideas once. About a hundred vegetarian recipes are saved on this phone, so this works offline afterwards.</p>')}`}
+function recipeSheet(r){cur={k:'recipe',o:r};open(`<div class="sh"><h3>${esc(r.name)}</h3><button class="ghost" data-a="close">Close</button></div>
+ ${r.thumb?`<img src="${esc(r.thumb)}/medium" alt="" style="width:100%;max-height:260px;object-fit:cover;border-radius:16px;margin:10px 0" onerror="this.remove()">`:''}
+ <div class="kv"><b>Ingredients</b><div>${esc(r.ings.join(', '))}</div></div>
+ <div class="kv"><b>How to make it</b><div>${esc(r.steps)}</div></div>
+ <div class="acts"><button class="pri" data-a="rsave" data-id="${esc(r.id)}">Save to our meals</button>${/^https:\/\//.test(r.src)?`<a href="${esc(r.src)}" target="_blank" rel="noopener" style="align-self:center">Original recipe</a>`:''}${/^https:\/\//.test(r.yt)?`<a href="${esc(r.yt)}" target="_blank" rel="noopener" style="align-self:center">Video</a>`:''}</div>`)}
+document.addEventListener('change',e=>{if(e.target.id==='pxIn'||e.target.id==='pxEgg'){const p={...(S.data.prefs.pantry||{}),id:'pantry'};if(e.target.id==='pxIn')p.extra=e.target.value.trim();else p.eggs=e.target.checked;put('prefs',p)}});
+
+/* ---------- events: dated things with a time, place, who's going, prep task and a phone alert ---------- */
+const evList=()=>Object.values(S.data.events||{}).sort((a,b)=>((a.date||'9')+(a.time||'')).localeCompare((b.date||'9')+(b.time||'')));
+const evPpl=e=>(e.people||[]).map(pname).filter(Boolean).join(', ');
+const t12=t=>{if(!t)return'';const [h,m]=String(t).split(':').map(Number);return (h%12||12)+(m?':'+pad(m):'')+(h<12?' am':' pm')};
+const dShift=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+function remindTxt(r){if(!r)return'';const [d,t]=r.split('T');return nice(d)+(t?' '+t12(t):'')}
+function evRow(e){const dd=dayDiff(e.date);return `<div class="row" data-a="event" data-id="${esc(e.id)}" style="cursor:pointer"><div class="t"><div><b>${esc(e.name)}</b>${e.time?' · '+esc(t12(e.time)):''}${e.place?' · '+esc(e.place):''}</div><div class="s"><span class="pill ${dd<0?'':dd<=7?'hot':''}">${esc(nice(e.date))}</span>${evPpl(e)?`<span class="pill">${esc(evPpl(e))}</span>`:''}${e.remind?`<span class="pill">Alert ${esc(remindTxt(e.remind))}</span>`:''}${e.prepTask&&S.data.tasks[e.prepTask]&&!S.data.tasks[e.prepTask].done?`<span class="pill">Prep ${esc(nice(S.data.tasks[e.prepTask].due).toLowerCase())}</span>`:''}</div></div></div>`}
+let evPast=false;
+function evSection(){const all=evList(),up=all.filter(e=>!e.date||dayDiff(e.date)>=0),past=all.filter(e=>e.date&&dayDiff(e.date)<0).reverse();
+  return `<h2>Events</h2><div class="bar"><button class="pri" data-a="newevent">New event</button></div>${up.length?up.map(evRow).join(''):'<div class="empty">No upcoming events. Add one here, or type it in the box at the top and tap Event.</div>'}
+  ${past.length?`<p><button class="sm" data-a="evpast">${evPast?'Hide':'Show'} past events (${past.length})</button></p>${evPast?past.map(evRow).join(''):''}`:''}`}
+const RPRE=[['1h','In 1 hour'],['tonight','Tonight 7 pm'],['am','Tomorrow 8 am'],['daybefore','Day before, 6 pm'],['wkbefore','Week before']];
+function presetAt(k,evd){const n=new Date(),d=new Date(n);const at=(x,h,m)=>{x.setHours(h,m||0,0,0);return x};
+  if(k==='1h'){d.setTime(n.getTime()+36e5);d.setMinutes(Math.ceil(d.getMinutes()/5)*5,0,0)}
+  else if(k==='tonight'){at(d,19);if(d<=n)d.setTime(n.getTime()+36e5)}
+  else if(k==='am'){d.setDate(d.getDate()+1);at(d,8)}
+  else if(k==='daybefore'&&evd){const x=parse(dShift(evd,-1));at(x,18);return ymd(x)+'T18:00'}
+  else if(k==='wkbefore'&&evd){return dShift(evd,-7)+'T09:00'}
+  else{d.setDate(d.getDate()+1);at(d,8)}
+  return ymd(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+const readRemind=()=>{const d=$('#eRD').value,t=$('#eRT').value;return d?d+'T'+(t||'08:00'):''};
+function icsEsc(t){return String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function remindIcs(id,title,r,note){const [d,t]=r.split('T'),st=d.replace(/-/g,'')+'T'+(t||'08:00').replace(':','')+'00',stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//My Book//Reminder//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:remind-'+id+'-'+st+'@mybook','DTSTAMP:'+stamp,'DTSTART:'+st,'DURATION:PT15M','SUMMARY:'+icsEsc(title),...(note?['DESCRIPTION:'+icsEsc(note)]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
+function eventSheet(e){e=e||{};const isNew=!e.id||!S.data.events[e.id];cur={k:'event',o:e};const pt=e.prepTask&&S.data.tasks[e.prepTask];const sel=e.people||[];const [rd,rt]=(e.remind||'').split('T');
+  open(`<div class="sh"><h3>${isNew?'New event':'Event'}</h3><div class="bar" style="flex-wrap:nowrap;margin:0"><button class="pri sm" data-a="saveevent">Save</button><button class="ghost" data-a="close">Close</button></div></div>
+  <label for="eN">What</label><input id="eN" value="${esc(e.name||'')}" placeholder="Parish dinner" autofocus>
+  <div class="two"><div><label for="eD">Date</label><input type="date" id="eD" value="${esc(e.date||'')}"></div><div><label for="eT">Time (optional)</label><input type="time" id="eT" value="${esc(e.time||'')}"></div></div>
+  <label for="eP">Where (optional)</label><input id="eP" value="${esc(e.place||'')}">
+  ${people().length?`<label>Who's going (optional)</label><div class="bar" id="eW">${people().map(p=>`<button class="sm pk" data-a="mpk" data-v="${esc(p.id)}" aria-pressed="${sel.includes(p.id)}">${esc(p.name)}</button>`).join('')}</div>`:''}
+  <label for="eX">Notes</label><textarea id="eX" style="min-height:60px">${esc(e.notes||'')}</textarea>
+  <label>Something to do beforehand (optional)</label><div class="two"><div><input id="ePt" value="${esc(pt?pt.title:(e.prepTitle||''))}" placeholder="Bake a dessert to bring" aria-label="Prep to-do"></div><div class="bar" style="flex-wrap:nowrap"><input id="ePd" type="number" min="0" inputmode="numeric" value="${esc(e.prepDays??'')}" placeholder="2" style="flex:0 1 80px" aria-label="Days before"><span>days before</span></div></div>
+  <label>Remind me (optional)</label><div class="two"><div><input type="date" id="eRD" value="${esc(rd||'')}" aria-label="Reminder date"></div><div><input type="time" id="eRT" value="${esc(rt||'')}" aria-label="Reminder time"></div></div>
+  <div class="bar" style="margin-top:8px">${RPRE.map(([k,l])=>`<button class="sm" data-a="rq" data-n="${k}">${l}</button>`).join('')}<button class="sm ghost" data-a="rq" data-n="x">Clear</button></div>
+  <div class="bar" style="margin-top:6px"><button class="sm" data-a="remics">Add alert to my phone</button></div><p class="muted" id="eRMsg" style="margin:4px 0 0">Pick when, tap “Add alert to my phone” and add it to your calendar.</p>
+  <p id="eMsg" class="warn" role="alert"></p><div class="acts"><button class="pri" data-a="saveevent">Save</button>${isNew?'':'<button class="ghost" data-a="delevent">Delete</button>'}</div>`)}
+function parseWhen(text){let t=' '+text+' ',due='',time='';const now=new Date(),D=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'],DS=['sun','mon','tue','tues','wed','thu','thur','thurs','fri','sat'],M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  const cut=re=>{const m=t.match(re);if(m)t=t.replace(m[0],' ');return m};const day=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return ymd(d)};
+  let m;
+  if(m=cut(/\s(?:at|@)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i)){let h=+m[1]%12+(m[3].toLowerCase()==='pm'?12:0);time=pad(h)+':'+pad(+m[2]||0)}
+  else if(m=cut(/\s(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i)){let h=+m[1]%12+(m[3].toLowerCase()==='pm'?12:0);time=pad(h)+':'+pad(+m[2]||0)}
+  else if(m=cut(/\s(?:at|@)\s*([01]\d|2[0-3]):?([0-5]\d)\b/i))time=m[1]+':'+m[2];
+  const part=cut(/\s(?:in the\s+|this\s+)?(morning|afternoon|evening|tonight|night)\b/i);
+  if(part&&!time){const k=part[1].toLowerCase();time={morning:'08:00',afternoon:'13:00',evening:'18:00',tonight:'19:00',night:'19:00'}[k];if(k==='tonight')due=day(0)}
+  if(cut(/\s(?:by\s+|on\s+)?(?:today)\b/i))due=day(0);
+  else if(cut(/\s(?:by\s+|on\s+)?(?:tomorrow|tmrw|tmw)\b/i))due=day(1);
+  else if(m=cut(/\sin\s+(\d+|a|an|one|two|three)\s+(day|days|week|weeks|month|months)\b/i)){const n={a:1,an:1,one:1,two:2,three:3}[m[1].toLowerCase()]||+m[1],u=m[2].toLowerCase();if(u.startsWith('day'))due=day(n);else if(u.startsWith('week'))due=day(7*n);else{const d=new Date(now);d.setMonth(d.getMonth()+n);due=ymd(d)}}
+  else if(cut(/\s(?:by\s+)?next\s+week\b/i))due=day(((1-now.getDay()+7)%7)||7);
+  else if(cut(/\s(?:this\s+)?weekend\b/i))due=day(now.getDay()===0?0:(6-now.getDay()));
+  else if(m=cut(new RegExp('\\s(?:by\\s+|on\\s+|this\\s+|next\\s+)?('+D.join('|')+'|'+DS.join('|')+')\\b','i'))){const w=m[1].toLowerCase(),i=D.findIndex(x=>x.startsWith(w.slice(0,3)));let a=(i-now.getDay()+7)%7;if(a===0||/next/i.test(m[0]))a=a||7;due=day(a)}
+  else if(m=cut(new RegExp('\\s(?:by\\s+|on\\s+)?('+M.join('|')+')[a-z]*\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b','i'))){const d=new Date(now.getFullYear(),M.indexOf(m[1].toLowerCase().slice(0,3)),+m[2]);if(ymd(d)<ymd(now))d.setFullYear(d.getFullYear()+1);due=ymd(d)}
+  else if(m=cut(/\s(?:by\s+|on\s+)?(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/)){let y=m[3]?+m[3]:now.getFullYear();if(y<100)y+=2000;const d=new Date(y,+m[1]-1,+m[2]);if(!m[3]&&ymd(d)<ymd(now))d.setFullYear(y+1);due=ymd(d)}
+  if(time&&!due){due=day(0);if(time<=pad(now.getHours())+':'+pad(now.getMinutes()))due=day(1)}
+  const title=t.replace(/\s+(by|on|at|due)\s*$/i,'').replace(/\s{2,}/g,' ').trim();
+  return {title:title?title[0].toUpperCase()+title.slice(1):text,due,time}}
+
+
+/* ---------- read & watch ---------- */
+const MK=['Book','Movie','Show','Other'],MKI={Book:'📖',Movie:'🎬',Show:'📺',Other:'✨'};
+let rwK='All',rwDone=false;
+const media=()=>Object.values(S.data.media);
+function mediaRow(x){const next=x.status==='now'?['done','Finished']:x.status==='done'?null:['now',x.kind==='Book'?'Started':'Watching'];
+  return `<div class="row ${x.status==='done'?'done':''}"><span aria-hidden="true" style="font-size:20px">${MKI[x.kind]||'✨'}</span><button class="ghost t" style="text-align:left;padding:0;min-height:44px" data-a="medit" data-id="${esc(x.id)}"><b>${esc(x.title)}</b>${x.by||x.from?`<div class="s">${[x.by,x.from?'from '+x.from:''].filter(Boolean).map(esc).join(' · ')}</div>`:''}${x.status==='done'&&x.fin?`<div class="s">Finished ${esc(nice(x.fin))}${x.stars?' · '+'♥'.repeat(x.stars):''}</div>`:''}</button>${next?`<button class="sm" data-a="mstat" data-id="${esc(x.id)}" data-v="${next[0]}">${next[1]}</button>`:''}</div>`}
+function vReadWatch(){const seg=['All',...MK].map(k=>`<button class="sm" data-a="rwk" data-v="${k}" aria-pressed="${rwK===k}">${k==='All'?'All':k==='Other'?'Other':k+'s'}</button>`).join('');
+  const L=media().filter(x=>rwK==='All'||x.kind===rwK),by=(a,b)=>(b.at||0)-(a.at||0);
+  const now=L.filter(x=>x.status==='now').sort(by),want=L.filter(x=>!x.status||x.status==='want').sort(by),done=L.filter(x=>x.status==='done').sort((a,b)=>String(b.fin||'').localeCompare(String(a.fin||'')));
+  return `<h2>Read & watch</h2><div class="bar"><input id="rwIn" placeholder="A book, movie or show to remember…" aria-label="Title"><select id="rwKind" aria-label="Kind" style="flex:none;width:auto">${MK.map(k=>`<option ${k===(rwK==='All'?'Book':rwK)?'selected':''}>${k}</option>`).join('')}</select><button class="pri" data-a="madd">Add</button></div>
+  <div class="seg" role="group" aria-label="Show">${seg}</div>
+  ${!L.length?`<div class="empty">${media().length?'Nothing here yet.':'Keep the books you want to read and the movies and shows you want to watch in one place. Add one above, or tap one later to note who recommended it, where to watch it, and what you thought.'}</div>`:''}
+  ${now.length?`<h3 style="margin:14px 0 4px">Reading and watching now</h3>${now.map(mediaRow).join('')}`:''}
+  ${want.length?`<h3 style="margin:14px 0 4px">Want to</h3>${want.map(mediaRow).join('')}`:''}
+  ${done.length?`<h3 style="margin:14px 0 4px">Finished</h3>${(rwDone?done:done.slice(0,5)).map(mediaRow).join('')}${done.length>5&&!rwDone?`<button class="sm" data-a="rwmore" style="margin-top:8px">Show all ${done.length}</button>`:''}`:''}`}
+function mediaSheet(x){cur={k:'media',o:x};const ex=!!S.data.media[x.id];
+ open(`<div class="sh"><h3>${ex?esc(x.title):'Add to read & watch'}</h3><button class="ghost" data-a="close">Close</button></div><div class="acts" style="margin-top:0"><button class="pri" data-a="msave">Save</button></div>
+ <label for="rT">Title</label><input id="rT" value="${esc(x.title||'')}">
+ <div class="two"><div><label for="rK">Kind</label><select id="rK">${MK.map(k=>`<option ${x.kind===k?'selected':''}>${k}</option>`).join('')}</select></div><div><label for="rS">Where it stands</label><select id="rS">${[['want','Want to'],['now','Started'],['done','Finished']].map(([v,l])=>`<option value="${v}" ${(x.status||'want')===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
+ <div class="two"><div><label for="rB">Author, or where to watch it</label><input id="rB" value="${esc(x.by||'')}" placeholder="e.g. Netflix"></div><div><label for="rF">Who recommended it</label><input id="rF" value="${esc(x.from||'')}" list="rFl"><datalist id="rFl">${people().map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist></div></div>
+ <label>How much I liked it</label><div class="bar" id="rH">${[1,2,3,4,5].map(n=>`<button class="sm pk" type="button" data-a="mstar" data-v="${n}" aria-pressed="${(x.stars||0)>=n}" aria-label="${n} of 5">♥</button>`).join('')}</div>
+ <label for="rN">Notes and thoughts</label><textarea id="rN">${esc(x.notes||'')}</textarea>
+ <div class="acts"><button class="pri" data-a="msave">Save</button>${ex?'<button class="ghost" data-a="mdel">Delete</button>':''}</div>`)}
+
+/* ---------- search across the book ---------- */
+let sq='';
+const fold=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function snip(text,words){const t=String(text||'').replace(/\s+/g,' ').trim();const f=fold(t);let at=-1;for(const w of words){const i=f.indexOf(w);if(i>=0&&(at<0||i<at))at=i}
+  const st=Math.max(0,at-40),part=(st>0?'…':'')+t.slice(st,st+140)+(t.length>st+140?'…':'');const ws=words.filter(Boolean).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!ws.length)return esc(part);
+  return part.split(new RegExp('('+ws.join('|')+')','gi')).map((x,i)=>i%2?'<mark>'+esc(x)+'</mark>':esc(x)).join('')}
+function searchAll(q){const words=fold(q).split(/\s+/).filter(Boolean);if(!words.length)return [];const P=S.data.people,pn=id=>P[id]?.name||'';
+  const hit=(...xs)=>{const f=fold(xs.flat().join(' \u0001 '));return words.every(w=>f.includes(w))};const out=[];
+  const add=(group,title,sub,detail,attrs,sort)=>out.push({group,title,sub,detail,attrs,sort:sort||''});
+  for(const i of Object.values(S.data.inbox))if(hit(i.text))add('Notes',String(i.text).split('\n')[0].slice(0,80),when(i.created),i.text,`data-a="sgo" data-r="notes" data-t="n-${esc(i.id)}"`,String(i.created));
+  for(const t of tasks())if(hit(t.title,t.notes,pn(t.person)))add('To-dos',t.title,[t.done?'Done':t.due?'Due '+nice(t.due):'',pn(t.person)].filter(Boolean).join(' · '),t.notes,`data-a="task" data-id="${esc(t.id)}"`,t.done?'0':'1'+(t.due||''));
+  for(const e of Object.values(S.data.events||{}))if(hit(e.name,e.place,e.notes,(e.people||[]).map(pn)))add('Events',e.name,[e.date?nice(e.date):'',e.place].filter(Boolean).join(' · '),e.notes,`data-a="event" data-id="${esc(e.id)}"`,e.date||'');
+  for(const p of Object.values(P)){if(hit(p.name,p.rel,p.likes,p.family,p.notes,p.gifts,p.contact,(p.sizes||[]).map(z=>z.item+' '+z.size),(p.dates||[]).map(d=>d.label),(p.patrons||[]).map(x=>x.name),(p.bring||[]).map(x=>x.text)))add(p.kind==='group'?'Families':'People',p.name,p.kind==='group'?(p.members||[]).map(pn).filter(Boolean).join(', '):p.rel||'',[p.likes,p.gifts,p.notes,p.family].filter(Boolean).join(' · '),`data-a="person" data-id="${esc(p.id)}"`,p.name);
+    (p.log||[]).forEach((l,i)=>{if(hit(l.text,l.tags||[]))add('Conversations','With '+p.name,[l.d?nice(l.d):'',(l.tags||[]).join(', ')].filter(Boolean).join(' · '),l.text,`data-a="editlog" data-v="${esc(p.id)}" data-i="${i}"`,l.d||'')})}
+  for(const x of prayers())if(hit(x.text,x.notes,pn(x.person)))add('Prayer intentions',x.text,[pn(x.person),x.entrusted?'Entrusted to God '+nice(x.entrusted):x.start?'Since '+nice(x.start):''].filter(Boolean).join(' · '),x.notes,`data-a="predit" data-id="${esc(x.id)}"`,x.entrusted?'0':'1'+(x.start||''));
+  for(const m of Object.values(S.data.meals))if(hit(m.name,m.ings||[],m.notes))add('Meals',m.name,(m.ings||[]).join(', '),m.notes,`data-a="meal" data-id="${esc(m.id)}"`,m.name);
+  for(const x of Object.values(S.data.media||{}))if(hit(x.title,x.kind,x.by,x.from,x.notes))add('Read & watch',x.title,[x.kind,x.by,x.from?'from '+x.from:'',x.status==='done'?'Finished':x.status==='now'?'Now':'Want to'].filter(Boolean).join(' · '),x.notes,`data-a="medit" data-id="${esc(x.id)}"`,x.title);
+  return {words,out}}
+function searchResults(){const r=searchAll(sq);if(!sq.trim())return '<p class="muted">Search everything in your book: notes, to-dos, events, people and their conversations, prayer intentions, meals, and your read &amp; watch list.</p>';
+  const {words,out}=r;if(!out.length)return `<div class="empty">Nothing matches “${esc(sq.trim())}”.</div>`;
+  const G=['Notes','To-dos','Events','People','Families','Conversations','Prayer intentions','Meals','Read & watch'];
+  return `<p class="muted">${out.length} found</p>`+G.map(g=>{const L=out.filter(x=>x.group===g).sort((a,b)=>String(b.sort).localeCompare(String(a.sort)));if(g==='People'||g==='Families'||g==='Meals'||g==='Read & watch')L.reverse();
+    return L.length?`<h3 style="margin:16px 0 4px">${esc(g)} <span class="muted" style="font-weight:400">${L.length}</span></h3>${L.slice(0,25).map(x=>`<button class="ghost srow" ${x.attrs}><b>${snip(x.title,words)}</b>${x.sub?`<span class="s">${snip(x.sub,words)}</span>`:''}${x.detail&&fold(x.detail)!==fold(x.title)&&words.some(w=>fold(x.detail).includes(w))?`<span class="s sd">${snip(x.detail,words)}</span>`:''}</button>`).join('')}${L.length>25?`<p class="muted">and ${L.length-25} more. Add another word to narrow it down.</p>`:''}`:''}).join('')}
+function vSearch(){return `<h2>Search</h2><div class="bar"><input id="sq" type="search" placeholder="Search your whole book…" value="${esc(sq)}" aria-label="Search your book" autocomplete="off"></div><div id="sres">${searchResults()}</div>`}
+document.addEventListener('input',e=>{if(e.target.id==='sq'){sq=e.target.value;$('#sres').innerHTML=searchResults()}});
+
+/* ---------- things to bring up, yearly date alerts ---------- */
+const bringOpen=p=>(p.bring||[]).filter(x=>!x.done);
+let bringDone=false;
+function bringBlock(p){const o=bringOpen(p),d=(p.bring||[]).filter(x=>x.done);
+  return `<h2 style="font-size:19px">Things to bring up</h2><p class="muted" style="margin-top:-4px">Things to mention or ask ${esc(p.name)} next time you talk.</p>
+  ${o.map(x=>`<div class="row"><button class="chk" data-a="brtog" data-v="${esc(x.id)}" aria-pressed="false" aria-label="Brought it up"></button><span class="t" style="white-space:pre-wrap">${esc(x.text)}</span><button class="sm ghost" data-a="brdel" data-v="${esc(x.id)}" aria-label="Remove">✕</button></div>`).join('')}
+  <div class="bar" style="margin-top:8px"><input id="brIn" placeholder="e.g. Ask how her mom is feeling" aria-label="Something to bring up"><button class="pri" data-a="bradd">Add</button></div>
+  ${d.length?`<button class="sm ghost" data-a="brshow" style="margin-top:4px">${bringDone?'Hide':'Show'} ${d.length} already brought up</button>${bringDone?d.sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).map(x=>`<div class="row done"><button class="chk" data-a="brtog" data-v="${esc(x.id)}" aria-pressed="true" aria-label="Not yet"></button><span class="t">${esc(x.text)}</span><span class="s">${x.doneAt?esc(nice(ymd(new Date(x.doneAt)))):''}</span></div>`).join(''):''}`:''}`}
+function yearIcs(p,key,date,label){const d=date.replace(/-/g,''),e=new Date(parse(date).getTime()+864e5),de=ymd(e).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const title=key==='bd'?p.name+'\u2019s birthday':p.name+': '+label;
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//My Book//Dates//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:year-'+p.id+'-'+key.replace(/[^a-z0-9]/gi,'')+'@mybook','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+de,'RRULE:FREQ=YEARLY','TRANSP:TRANSPARENT','SUMMARY:'+icsEsc(title),
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title+' is in a week'),'TRIGGER:-P6DT15H','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title+' is today'),'TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
+const yKey=u=>u.kind==='bd'?'bd':'d:'+u.label;
+function yAlert(pid,key){const p=S.data.people[pid];if(!p)return;let date='',label='';if(key==='bd')date=nextYearly(p.birthday);else{const x=(p.dates||[]).find(x=>'d:'+(x.label||'Date')===key);if(x){date=nextYearly(x.date);label=x.label||'Date'}}if(!date)return;
+  saveOut('yearly-'+(p.name+'-'+(key==='bd'?'birthday':label)).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40)+'.ics',yearIcs(p,key,date,label),'text/calendar').then(ok=>{if(!ok)return;put('people',{...S.data.people[pid],alerts:{...(S.data.people[pid].alerts||{}),[key]:Date.now()}});toast('Saved. Open the file to add it to your calendar: a reminder a week before and on the day, every year');if(cur&&cur.k==='pview'&&cur.o.id===pid)personView(S.data.people[pid])})}
+function soonDates(){return upcoming(7).filter(u=>u.kind).sort((a,b)=>a.date.localeCompare(b.date))}
+
+/* ---------- prayer intentions ---------- */
+const prayers=()=>Object.values(S.data.prayers||{});
+const prOpen=()=>prayers().filter(x=>!x.entrusted).sort((a,b)=>String(b.start||'').localeCompare(String(a.start||''))||(b.at||0)-(a.at||0));
+function prRow(x){const p=S.data.people[x.person];return `<div class="row ${x.entrusted?'done':''}"><span aria-hidden="true" style="font-size:18px">🕯️</span><button class="ghost t" style="text-align:left;padding:0;min-height:44px" data-a="predit" data-id="${esc(x.id)}"><b>${esc(x.text)}</b><div class="s">${[p?p.name:'',x.entrusted?'Entrusted '+nice(x.entrusted):x.start?'Since '+nice(x.start):''].filter(Boolean).map(esc).join(' · ')}</div>${x.notes?`<div class="s" style="white-space:pre-wrap">${esc(x.notes)}</div>`:''}</button>${x.entrusted?`<button class="sm" data-a="prback" data-id="${esc(x.id)}">Pray again</button>`:`<button class="sm" data-a="prdone" data-id="${esc(x.id)}">Conclude</button>`}</div>`}
+function vPrayer(){const o=prOpen(),d=prayers().filter(x=>x.entrusted).sort((a,b)=>String(b.entrusted).localeCompare(String(a.entrusted)));
+  return `<h2>Prayer intentions</h2><div class="bar"><input id="prIn" placeholder="Who or what to pray for…" aria-label="Prayer intention"><button class="pri" data-a="pradd">Add</button></div>
+  ${o.length?o.map(prRow).join(''):`<div class="empty">${d.length?'No open intentions right now.':'Keep the people and needs you are praying for here. Tap one to link it to someone in People, change the date or add notes.'}</div>`}
+  ${o.length?'<p class="muted">When you feel ready to stop holding an intention, tap Conclude. It moves to Entrusted to God below, and you can bring it back any time.</p>':''}
+  ${d.length?`<details style="margin-top:18px"><summary style="cursor:pointer;min-height:44px;font-family:Lora,serif;font-size:19px">Entrusted to God <span class="muted" style="font-size:15px">${d.length}</span></summary>${d.map(prRow).join('')}</details>`:''}`}
+function prSheet(x){cur={k:'prayer',o:x};const ex=!!(S.data.prayers||{})[x.id];
+ open(`<div class="sh"><h3>${ex?'Prayer intention':'New prayer intention'}</h3><button class="ghost" data-a="close">Close</button></div><div class="acts" style="margin-top:0"><button class="pri" data-a="prsave">Save</button></div>
+ <label for="qT">Who or what it's for</label><input id="qT" value="${esc(x.text||'')}">
+ <div class="two"><div><label for="qP">Someone in your book (optional)</label><select id="qP">${personOpts(x.person)}</select></div><div><label for="qD">Praying since</label><input type="date" id="qD" value="${esc(x.start||today())}"></div></div>
+ <label for="qN">Notes</label><textarea id="qN">${esc(x.notes||'')}</textarea>
+ ${x.entrusted?`<p class="muted">Entrusted to God ${esc(nice(x.entrusted))}.</p>`:''}
+ <div class="acts"><button class="pri" data-a="prsave">Save</button>${ex?(x.entrusted?'<button data-a="prback" data-id="'+esc(x.id)+'">Pray again</button>':'<button data-a="prdone" data-id="'+esc(x.id)+'">Conclude</button>'):''}${ex?'<button class="ghost" data-a="prdel">Delete</button>':''}</div>`)}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='prIn'){e.preventDefault();document.querySelector('[data-a=pradd]')?.click()}if(e.target.id==='brIn'){e.preventDefault();document.querySelector('[data-a=bradd]')?.click()}if(e.target.id==='rwIn'){e.preventDefault();document.querySelector('[data-a=madd]')?.click()}});
+/* ---------- paste a recipe from any website: tidy the mess into name, ingredients, steps ---------- */
+const FRAC={'½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8','⅕':'1/5'};
+const R_UNIT='(?:cups?|c\\.|tablespoons?|tbsps?\\.?|tbs\\.?|tb\\.?|teaspoons?|tsps?\\.?|t\\.|ounces?|oz\\.?|pounds?|lbs?\\.?|grams?|g|kilograms?|kg|ml|milliliters?|millilitres?|liters?|litres?|l|pints?|quarts?|qt\\.?|gallons?|cans?|jars?|packages?|pkgs?\\.?|packets?|sticks?|cloves?|heads?|bunch(?:es)?|handfuls?|pinch(?:es)?|dash(?:es)?|slices?|pieces?|sprigs?|stalks?|large|medium|small|whole|inch(?:es)?|x)';
+const R_QTY='(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:[.,]\\d+)?(?:\\s*-\\s*\\d+(?:[.,]\\d+)?)?|a|an|one|two|three|four|half)';
+const RX_ING_START=new RegExp('^(?:'+R_QTY+')\\s*(?:'+R_UNIT+'\\b)?','i');
+const RX_HEAD_ING=/^(?:the\s+)?ingredients?\b\s*:?\s*$|^(?:you(?:'|’)ll need|what you(?:'|’)ll need|shopping list)\s*:?\s*$/i;
+const RX_HEAD_STEP=/^(?:instructions?|directions?|method|steps?|preparation|how to (?:make|cook|prepare)(?: it)?)\b\s*:?\s*$/i;
+const RX_HEAD_END=/^(?:notes?|recipe notes?|tips?|nutrition(?: facts| information)?|video|equipment|storage|faq|reviews?|comments?|did you make this|more recipes|you may also like|related)\b/i;
+const RX_JUNK=/^(?:print(?: recipe)?|pin(?: recipe| it)?|save(?: recipe)?|share|jump to (?:recipe|video)|rate(?: this recipe)?|\d+(?:\.\d)? stars?|★+|☆+|advertisement|ad|skip to content|menu|search|subscribe|sign up|log ?in|cook mode|prevent your screen from going dark|servings?\b.*|yield\b.*|serves\b.*|prep(?:aration)? time\b.*|cook(?:ing)? time\b.*|total time\b.*|course\b.*|cuisine\b.*|keyword\b.*|calories\b.*|author\b.*|us customary|metric|1x|2x|3x|scale|\d+ reviews?|\d+ comments?|deselect all|add to (?:cart|shopping list|collection))\s*:?\s*$/i;
+const JUNKW=new Set(['print','pin','recipe','save','share','rate','jump','to','video','email','tweet','facebook','1x','2x','3x','us','customary','metric','cook','mode','review','reviews','comment','comments','yum','this','it']);
+const isJunk=l=>RX_JUNK.test(l)||/^\d+(?:\.\d+)?\s+from\s+\d+\s+votes?$/i.test(l)||/^did you make this/i.test(l)||/^buy now\b/i.test(l)||l.split(/\s+/).every(w=>JUNKW.has(w.toLowerCase().replace(/[^a-z0-9]/g,'')));
+const PREPW=new Set(['skin','sliced','melted','diced','chopped','minced','peeled','cut','divided','softened','drained','rinsed','at','to','for','optional','plus','room','thawed','trimmed','beaten','cubed','halved','grated','shredded','crumbled','torn','julienned','zested','juiced','squeezed','pitted','seeded','stemmed','separated','warmed','cooled','toasted']);
+const RX_STEPNUM=/^(?:step\s*)?(\d{1,2})\s*[.):\-]?\s*(?=\S)/i;
+const ING_DROP=/\b(?:fresh(?:ly)?|chopped|diced|minced|sliced|grated|shredded|crushed|ground|peeled|seeded|cubed|halved|quartered|softened|melted|room temperature|to taste|optional|divided|plus more|for serving|for garnish|finely|roughly|thinly|coarsely|packed|heaping|level|about|approximately|large|medium|small|extra[- ]virgin|organic|cooked|uncooked|drained|rinsed|and|or|of)\b/gi;
+function ingName(line){let t=' '+line+' ';t=t.replace(/\([^)]*\)/g,' ').replace(/\[[^\]]*\]/g,' ');
+  t=t.replace(new RegExp('^\\s*(?:'+R_QTY+')\\s*(?:'+R_UNIT+'\\b\\.?\\s*)*','i'),' ');
+  t=t.replace(new RegExp('^\\s*(?:'+R_UNIT+'\\b\\.?\\s*)+','i'),' ');
+  t=t.split(/,|;|\s[-–—]\s/)[0];{const w=t.trim().split(/\s+/);const k=w.findIndex((x,i)=>i>0&&PREPW.has(x.toLowerCase()));if(k>0)t=w.slice(0,k).join(' ')}t=t.replace(ING_DROP,' ').replace(/[^\p{L}\s'-]/gu,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  return t.length>1&&t.length<40?t:''}
+function cleanLines(raw){let t=String(raw||'').replace(/\r\n?/g,'\n').replace(/[\u00a0\u2009\u202f]/g,' ');
+  for(const [k,v] of Object.entries(FRAC))t=t.replace(new RegExp('(\\d)?'+k,'g'),(m,d)=>(d?d+' ':'')+v);
+  return t.split('\n').map(l=>l.replace(/^[\s•▢☐◻□▪◦●○✓✔■\-–—*·>]+/,'').replace(/\s+/g,' ').trim()).filter(l=>l&&!isJunk(l)&&!/^https?:\/\/\S+$/.test(l))}
+/* join broken pieces like "1" / "cup" / "flour" that some sites spread over lines */
+function joinBits(lines){const out=[];for(const l of lines){const prev=out[out.length-1];
+    if(prev!==undefined&&(new RegExp('^(?:'+R_QTY+')$','i').test(prev)||new RegExp('^(?:'+R_QTY+')?\\s*(?:'+R_UNIT+')\\.?$','i').test(prev)))out[out.length-1]=prev+' '+l;else out.push(l)}return out}
+function parseRecipe(raw){const url=(String(raw||'').match(/https?:\/\/[^\s)\]]+/)||[''])[0];let lines=joinBits(cleanLines(raw));
+  let iH=lines.reduce((k,l,i)=>RX_HEAD_ING.test(l)&&lines.slice(i+1,i+4).some(x=>RX_ING_START.test(x))?i:k,-1);if(iH<0)iH=lines.findIndex(l=>RX_HEAD_ING.test(l));let sH=lines.findIndex((l,i)=>i>iH&&RX_HEAD_STEP.test(l));
+  let title='',ings=[],steps=[];
+  if(iH>=0){title=lines.slice(0,iH).filter(l=>l.length>=3&&l.length<=90&&!/[.!?]$/.test(l)&&!RX_HEAD_STEP.test(l)).pop()||lines[0]||'';
+    const end=sH>=0?sH:lines.length;ings=lines.slice(iH+1,end).filter(l=>!RX_HEAD_END.test(l)&&l.length<160);
+    if(sH>=0){const rest=lines.slice(sH+1);const e=rest.findIndex(l=>RX_HEAD_END.test(l));steps=e>=0?rest.slice(0,e):rest}
+    else{const k=ings.findIndex(l=>l.length>90||RX_STEPNUM.test(l)&&l.length>40);if(k>=0){steps=ings.slice(k);ings=ings.slice(0,k)}}
+    /* ingredient groups like "For the sauce:" stay as small headings */
+  }else{for(const l of lines){if(RX_HEAD_END.test(l))break;if(RX_ING_START.test(l)&&l.length<120&&!(/[.!?]$/.test(l)&&l.length>60))ings.push(l);else if(l.length>40||RX_STEPNUM.test(l))steps.push(l);else if(!title&&!ings.length)title=l}}
+  /* steps: drop "Step 1" labels, glue lines that were cut mid-sentence */
+  const st=[];for(let l of steps){if(RX_HEAD_STEP.test(l)||RX_HEAD_ING.test(l))continue;const n=l.match(RX_STEPNUM);if(n&&+n[1]<=40)l=l.slice(n[0].length).trim();if(/^step\s*\d+$/i.test(l)||!l)continue;
+    if(st.length&&!/[.!?:)]$/.test(st[st.length-1])&&/^[a-z(]/.test(l))st[st.length-1]+=' '+l;else st.push(l)}
+  const groups=ings.map(l=>/:\s*$/.test(l)&&!RX_ING_START.test(l)?{h:l.replace(/:\s*$/,'')}:{l});
+  const names=[...new Map(groups.filter(g=>g.l).map(g=>ingName(g.l)).filter(x=>x&&!/^(?:salt|pepper|black pepper|salt pepper|salt black pepper|water|ice)$/.test(x)).map(x=>[x,x])).values()];
+  title=title.replace(/\s*(?:\|.*|[-–—]\s*[^-–—]*\.(?:com|net|org).*)$/i,'').replace(/\s+[-–—]\s+\S+(?:\s+\S+)?$/,'').replace(/\s+recipe$/i,'').trim();
+  return {title:title?title[0].toUpperCase()+title.slice(1):'',lines:groups,names,steps:st,url}}
+function recipeNotes(r){const parts=[];if(r.url)parts.push(r.url);if(r.lines.length)parts.push('INGREDIENTS\n'+r.lines.map(g=>g.h?'\n'+g.h+':':'• '+g.l).join('\n').trim());if(r.steps.length)parts.push('STEPS\n'+r.steps.map((s,i)=>(i+1)+'. '+s).join('\n'));return parts.join('\n\n')}
+
+function pasteSheet(){cur={k:'paste',o:{}};open(`<div class="sh"><h3>Paste a recipe</h3><button class="ghost" data-a="close">Close</button></div>
+ <p class="muted" style="margin-top:0">On the recipe page, press and hold on the words, tap <b>Select all</b>, then <b>Copy</b>. Paste it all here. Ads, ratings and odd line breaks are fine: the book tidies them up. Tip: if the site has a <b>Print recipe</b> button, open that first and copy from there.</p>
+ <textarea id="rpIn" style="min-height:160px" placeholder="Paste the whole recipe page here" autofocus></textarea>
+ <div id="rpOut"></div>`)}
+function cleanUrl(u){try{const x=new URL(u.replace(/&amp;/g,'&'));for(const k of [...x.searchParams.keys()])if(/^(utm_|gad_|gclid|gbraid|wbraid|fbclid|mc_|ref$|campaign)/i.test(k))x.searchParams.delete(k);return x.toString().replace(/\?$/,'')}catch(e){return u}}
+function pastePreview(){const raw=$('#rpIn').value,o=$('#rpOut');if(!raw.trim()){o.innerHTML='';return}
+  if(/^\s*https?:\/\/\S+\s*$/.test(raw)){const u=cleanUrl(raw.trim());cur.o={url:u};let host='';try{host=new URL(u).hostname.replace(/^www\./,'')}catch(e){}
+    o.innerHTML=`<div class="empty" style="margin-top:10px;color:var(--ink)"><b>That's the link, not the recipe itself.</b> Your book can't open other websites on its own, so it needs the words.<ol style="margin:8px 0 0;padding-left:20px"><li>Open the recipe: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(host||'open page')}</a></li><li>Press and hold on the recipe's words, tap <b>Select all</b>, then <b>Copy</b>.</li><li>Come back and paste over the link here.</li></ol></div>
+    <label for="rpT">Or just keep the link for now, with a name</label><input id="rpT" placeholder="e.g. Grilled salmon in foil"><select id="rpTy" hidden>${MT.map(x=>`<option ${x==='Dinner'?'selected':''}>${x}</option>`).join('')}</select>
+    <div class="acts"><button data-a="rpsave">Save the link only</button></div>`;return}
+  const r=parseRecipe(raw);r.url=r.url?cleanUrl(r.url):'';cur.o=r;
+  o.innerHTML=`<label for="rpT">Name</label><input id="rpT" value="${esc(r.title)}" placeholder="What is it called?">
+  <label for="rpTy">Usually for</label><select id="rpTy">${MT.map(x=>`<option ${x===(mFor||'Dinner')?'selected':''}>${x}</option>`).join('')}</select>
+  <label>Ingredients it found (${r.names.length})</label><div class="bar" style="margin-top:4px">${r.names.map(n=>`<span class="pill">${esc(n)}</span>`).join('')||'<span class="muted">None found yet. Make sure the ingredient list is in what you pasted.</span>'}</div>
+  <p class="muted" style="margin:6px 0 0">${r.steps.length?r.steps.length+' step'+(r.steps.length>1?'s':''):'No steps found'}${r.url?' · link saved':''}. You can fix anything after saving.</p>
+  <div class="acts"><button class="pri" data-a="rpsave">Save to our meals</button></div>`}
+document.addEventListener('input',e=>{if(e.target.id==='rpIn')pastePreview()});
+
+/* ---------- reading a meal: ingredients box above the steps ---------- */
+function splitRecipe(notes){const t=String(notes||'').replace(/\r/g,'');const lines=t.split('\n');let sec='other';const o={ing:[],steps:[],other:[],links:[]};
+  for(const raw of lines){const l=raw.trim();if(/^ingredients?\s*:?$/i.test(l)){sec='ing';continue}if(/^(?:steps|instructions|directions|method|how to make it)\s*:?$/i.test(l)){sec='steps';continue}if(/^notes?\s*:?$/i.test(l)){sec='other';continue}
+    if(/^https?:\/\/\S+$/.test(l)){o.links.push(l);continue}if(!l){if(sec==='other'&&o.other.length)o.other.push('');continue}o[sec].push(l)}
+  o.ing=o.ing.map(l=>l.replace(/^[•\-*]\s*/,''));o.steps=o.steps.map(l=>l.replace(/^\d{1,2}[.)]\s*/,''));
+  if(!o.ing.length&&!o.steps.length&&o.other.join(' ').length>120){o.steps=o.other.join('\n').split(/\n+|(?<=\.)\s+(?=STEP\s*\d|\d+\.\s)/i).map(x=>x.replace(/^\s*(?:step\s*)?\d{1,2}[.):]?\s*/i,'').trim()).filter(Boolean);o.other=[]}
+  return o}
+function mealView(m){if(!m)return;cur={k:'mview',o:m};const h=haveSet(),r=splitRecipe(m.notes),miss=missing(m,h);
+  const ingHtml=r.ing.length?r.ing.map(l=>/:$/.test(l)?`<div class="ih">${esc(l.replace(/:$/,''))}</div>`:`<li>${esc(l)}</li>`).join(''):mIngs(m).map(x=>`<li>${esc(x)}${h.has(norm(x))?'':' <span class="s">(not in the house)</span>'}</li>`).join('');
+  open(`<div class="sh"><h3>${esc(m.name)}</h3><button class="ghost" data-a="close">Close</button></div>
+  <p class="muted" style="margin-top:-6px">${esc(mType(m))}${m.last?' · made '+esc(nice(m.last)):''}${r.links.map(u=>{let hn='';try{hn=new URL(u).hostname.replace(/^www\./,'')}catch(e){}return ` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(hn||'original recipe')}</a>`}).join('')}</p>
+  ${ingHtml?`<div class="rbox"><h4>Ingredients</h4><ul>${ingHtml.replace(/(<div class="ih">)/g,'</ul>$1').replace(/(<\/div>)(<li>)/g,'$1<ul>$2')}</ul>${miss.length?`<button class="sm" data-a="mshop" style="margin-top:8px">Add ${miss.length} missing to the shopping list</button>`:''}</div>`:''}
+  ${r.steps.length?`<div class="rbox"><h4>Instructions</h4><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:''}
+  ${r.other.filter(Boolean).length?`<div class="kv"><b>Notes</b><div style="white-space:pre-wrap">${esc(r.other.join('\n').trim())}</div></div>`:''}
+  ${!r.steps.length&&!r.ing.length&&!mIngs(m).length?'<p class="muted">No recipe saved yet. Tap Edit to add one, or use Paste a recipe.</p>':''}
+  <div class="acts"><button class="pri" data-a="editmeal">Edit</button></div>`)}
+
+function mealSheet(m){cur={k:'meal',o:m};open(`<div class="sh"><h3>${S.data.meals[m.id]?esc(m.name):'New meal'}</h3><button class="ghost" data-a="close">Close</button></div>
+ <label for="mN">Meal</label><input id="mN" value="${esc(m.name||'')}" autofocus>
+ <label for="mI">Ingredients, separated by commas (skip salt, oil and spices you always have)</label><textarea id="mI" placeholder="chicken, rice, frozen vegetables">${esc(mIngs(m).join(', '))}</textarea>
+ <label for="mTy">Usually for</label><select id="mTy">${MT.map(x=>`<option ${mType(m)===x?'selected':''}>${x}</option>`).join('')}</select>
+ <label for="mX">Recipe, link or notes</label><textarea id="mX" style="min-height:220px">${esc(m.notes||'')}</textarea>
+ <div class="acts"><button class="pri" data-a="savemeal">Save</button>${S.data.meals[m.id]?'<button class="ghost" data-a="delmeal">Delete</button>':''}</div>`)}
+document.addEventListener('change',e=>{const d=e.target.dataset?.plan;if(!d)return;const v=e.target.value;if(v)put('plan',{id:d,meal:v});else if(S.data.plan[d])del('plan',d)});
+
+function render(){
+  const n=Object.keys(S.data.inbox).length,b=$('#nIn');b.hidden=!n;b.textContent=n;const sc=shopCount(),sb=$('#nShop');sb.hidden=!sc;sb.textContent=sc;greet();
+  if(S.mode==='wait')return;
+  const v=$('#view');const keepQ=document.activeElement?.id==='pq',keepSq=document.activeElement?.id==='sq',keepS=document.activeElement?.id==='shopIn';
+  v.innerHTML=({today:vToday,search:vSearch,notes:vNotes,todo:vTodo,people:vPeople,prayer:vPrayer,meals:vMeals,readwatch:vReadWatch,shopping:vShopping,backup:vBackup})[route]();if(keepS)$('#shopIn')?.focus();
+  if(keepSq){const q=$('#sq');q?.focus();q?.setSelectionRange(q.value.length,q.value.length)}
+  if(keepQ){const q=$('#pq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+}
+document.addEventListener('input',e=>{if(e.target.id==='pq'){pq=e.target.value;render()}});
+
+/* ---------- sheets ---------- */
+let cur=null;
+const sheet=$('#sheet');
+function open(html){$('#sbox').innerHTML=html;sheet.classList.add('open');const f=$('#sbox [autofocus]');if(f)f.focus()}
+function close(){sheet.classList.remove('open');cur=null}
+sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close()});
+const personOpts=sel=>`<option value="">Nobody</option>`+people().map(p=>`<option value="${esc(p.id)}" ${p.id===sel?'selected':''}>${esc(p.name)}</option>`).join('');
+
+function taskSheet(t){cur={k:'task',o:t};open(`<div class="sh"><h3>${t.created?'To-do':'New to-do'}</h3><button class="ghost" data-a="close">Close</button></div>
+ <label for="tT">What needs doing</label><input id="tT" value="${esc(t.title)}" autofocus>
+ <div class="two"><div><label for="tD">When</label><input type="date" id="tD" value="${esc(t.due||'')}"></div><div><label for="tP">For or about</label><select id="tP">${personOpts(t.person)}</select></div></div>
+ <div class="bar" style="margin-top:8px"><button class="sm" data-a="qd" data-v="0">Today</button><button class="sm" data-a="qd" data-v="1">Tomorrow</button><button class="sm" data-a="qd" data-v="7">Next week</button><button class="sm" data-a="qd" data-v="">No date</button></div>
+ <label for="tN">Notes</label><textarea id="tN">${esc(t.notes||'')}</textarea>
+ <div class="acts"><button class="pri" data-a="savetask">Save</button>${S.data.tasks[t.id]?'<button class="ghost" data-a="deltask">Delete</button>':''}</div>`)}
+
+const pgRow=(r={})=>`<div class="dl gr"><input data-f="name" placeholder="Saint" aria-label="Saint" value="${esc(r.name||'')}"><input data-f="date" type="date" aria-label="Feast day (any year)" value="${esc(r.date||'')}"></div>`;
+const GRIDS={sizes:[['item','Item'],['size','Size'],['checked','Last checked','date']],
+ appts:[['name','Appointment'],['next','Next visit','date'],['time','Time','time'],['last','Last visit','date'],['who','Doctor or office']],
+ events:[['date','Date','date'],['name','Event'],['type','Type']]};
+const gridRow=(k,r={})=>`<div class="dl gr">${GRIDS[k].map(([f,l,t])=>`<label class="gl"><span>${l}</span><input data-f="${f}" ${t?'type="'+t+'"':''} placeholder="${l}" aria-label="${l}" value="${esc(r[f]||'')}"></label>`).join('')}</div>`;
+const gridEd=(k,title,rows)=>`<details ${rows&&rows.length?'open':''} style="margin-top:14px"><summary style="font-weight:700;cursor:pointer;min-height:32px">${title}</summary><div id="g-${k}">${(rows||[]).concat([{}]).map(r=>gridRow(k,r)).join('')}</div><button class="sm" type="button" data-a="addrow" data-v="${k}">Add a row</button></details>`;
+const readGrid=k=>[...document.querySelectorAll('#g-'+k+' .gr')].map(d=>{const o={};d.querySelectorAll('input').forEach(i=>o[i.dataset.f]=i.value.trim());return o}).filter(o=>Object.values(o).some(Boolean));
+const KINV={son:'parent',daughter:'parent',child:'parent',kid:'parent',mother:'child',father:'child',mom:'child',dad:'child',parent:'child',wife:'spouse',husband:'spouse',spouse:'spouse',brother:'sibling',sister:'sibling',sibling:'sibling',grandson:'grandparent',granddaughter:'grandparent',grandchild:'grandparent',grandmother:'grandchild',grandfather:'grandchild',grandparent:'grandchild',grandma:'grandchild',grandpa:'grandchild',aunt:'niece or nephew',uncle:'niece or nephew',niece:'aunt or uncle',nephew:'aunt or uncle',cousin:'cousin',godson:'godparent',goddaughter:'godparent',godchild:'godparent',godmother:'godchild',godfather:'godchild',godparent:'godchild',compadre:'compadre',comadre:'comadre'};
+function kinOf(p){const out=[],P=S.data.people;for(const k of p.kin||[])if(P[k.id])out.push({id:k.id,name:P[k.id].name,rel:k.rel});for(const q of Object.values(P))if(q.id!==p.id&&!out.some(o=>o.id===q.id)){const k=(q.kin||[]).find(x=>x.id===p.id);if(k)out.push({id:q.id,name:q.name,rel:KINV[String(k.rel||'').trim().toLowerCase()]||''})}return out}
+const kinRow=(p,k={})=>`<div class="dl kr"><select aria-label="Person"><option value="">Choose…</option>${people().filter(q=>q.id!==p.id).map(q=>`<option value="${esc(q.id)}" ${q.id===k.id?'selected':''}>${esc(q.name)}</option>`).join('')}</select><input placeholder="Relationship, e.g. son" aria-label="Relationship" value="${esc(k.rel||'')}"></div>`;
+function personEdit(p){cur={k:'pedit',o:p};const f=(id,l,v,type='text')=>`<div><label for="${id}">${l}</label><input id="${id}" type="${type}" value="${esc(v||'')}"></div>`;
+ open(`<div class="sh"><h3>${p.name?'Edit '+esc(p.name):'Add someone'}</h3><button class="ghost" data-a="close">Close</button></div>
+ <div class="two">${f('pN','Name',p.name)}${f('pR','Who they are to you (sister, friend from church…)',p.rel)}${f('pB','Birthday (any year if you don’t know it)',p.birthday,'date')}${f('pPh','Phone or email',p.contact)}</div>
+ <label>Family in your book</label><p class="muted" style="margin:-4px 0 6px">Link people already in your book. They show as links on both profiles.</p><div id="pK">${(p.kin||[]).concat([{}]).map(k=>kinRow(p,k)).join('')}</div><button class="sm" data-a="addkin" type="button">Add a family member</button>
+ <label for="pF">Other family notes (partner, kids and their ages, pets)</label><textarea id="pF">${esc(p.family||'')}</textarea>
+ <label for="pL">Favourite things, and things they don’t like</label><textarea id="pL">${esc(p.likes||'')}</textarea>
+ <label for="pG">Gift ideas</label><textarea id="pG">${esc(p.gifts||'')}</textarea>
+ <label for="pX">Prayer intentions and other notes</label><textarea id="pX">${esc(p.notes||'')}</textarea>
+ <label>Other yearly dates (anniversary, baptism, a loved one’s passing…)</label><div id="pDs">${(p.dates||[]).concat([{}]).map(d=>`<div class="dl"><input placeholder="What" value="${esc(d.label||'')}" aria-label="Date label"><input type="date" value="${esc(d.date||'')}" aria-label="Date"></div>`).join('')}</div><button class="sm" data-a="adddate" type="button">Add another date</button>
+ <label>Patron saints</label><div id="g-pat">${(p.patrons||[]).concat([{}]).map(pgRow).join('')}</div><button class="sm" type="button" data-a="addpat">Add another saint</button>
+ ${gridEd('sizes','Sizes (clothes, shoes, height)',p.sizes)}${gridEd('appts','Appointments (doctor, dentist…)',p.appts)}${gridEd('events','School and events',p.events)}
+ <div class="two"><div><label for="pE">Remind me to reach out every</label><select id="pE"><option value="">No reminder</option>${[7,14,30,60,90,180].map(n=>`<option value="${n}" ${+p.every===n?'selected':''}>${n<30?n/7+' week'+(n>7?'s':''):n/30+' month'+(n>30?'s':'')}</option>`).join('')}</select></div>${f('pU','Or remind me once, on',p.follow,'date')}</div>
+ <div class="acts"><button class="pri" data-a="saveperson">Save</button>${S.data.people[p.id]?'<button class="ghost" data-a="delperson">Remove person</button>':''}</div>`)}
+
+/* ---------- conversation tags: chips from tags already used, matched without caring about capitals ---------- */
+function allTags(){const m=new Map();for(const p of people())for(const l of p.log||[])for(const t of l.tags||[]){const k=norm(t);if(k&&!m.has(k))m.set(k,t)}return [...m.values()].sort((a,b)=>a.localeCompare(b))}
+function tagPicker(sel){const s=new Set((sel||[]).map(norm));return `<div class="bar" id="tgW" style="margin-top:6px">${allTags().map(t=>`<button class="sm pk" data-a="mpk" data-v="${esc(t)}" aria-pressed="${s.has(norm(t))}">${esc(t)}</button>`).join('')}</div><div class="bar" style="margin-top:6px"><input id="tgNew" placeholder="New tag, like Parenting or Prayer" style="flex:1 1 200px" aria-label="New tag"></div>`}
+function readTags(){const out=new Map();for(const b of document.querySelectorAll('#tgW .pk[aria-pressed="true"]'))out.set(norm(b.dataset.v),b.dataset.v);
+  const known=new Map(allTags().map(t=>[norm(t),t]));for(const x of ($('#tgNew')?.value||'').split(',')){const t=x.trim();if(t)out.set(norm(t),known.get(norm(t))||t[0].toUpperCase()+t.slice(1))}return [...out.values()]}
+function timeline(p){const L=(p.log||[]).map((l,i)=>({l,i})).sort((a,b)=>String(b.l.d).localeCompare(String(a.l.d))||(b.l.at||0)-(a.l.at||0)||b.i-a.i);
+  if(!L.length)return '<p class="muted">Nothing on the timeline yet.</p>';let mon='';
+  return '<p class="muted" style="margin-top:-6px">Tap an entry to add context or tags. Tap a tag to see every entry with it.</p><div class="tl">'+L.map(({l,i})=>{const m=String(l.d||'').slice(0,7);let h='';if(m&&m!==mon){mon=m;h=`<div class="tlm">${esc(parse(m+'-01').toLocaleDateString(undefined,{month:'long',year:'numeric'}))}</div>`}
+   return h+`<div class="log" data-a="editlog" data-v="${esc(p.id)}" data-i="${i}" style="cursor:pointer" title="Tap to edit"><div class="s">${esc(l.at?when(l.at):nice(l.d))}${(l.tags||[]).map(t=>` <button class="pill" data-a="tagsee" data-v="${esc(t)}" style="cursor:pointer;min-height:26px;margin:0 0 0 4px">${esc(t)}</button>`).join('')} <span class="edhint" aria-hidden="true">✎</span></div><div style="white-space:pre-wrap">${esc(l.text)}</div></div>`}).join('')+'</div>'}
+function logSheet(pid,i){const p=S.data.people[pid],l=p&&(p.log||[])[i];if(!l)return;cur={k:'logedit',o:p,i};
+  open(`<div class="sh"><h3>Conversation with ${esc(p.name)}</h3><div class="bar" style="flex-wrap:nowrap;margin:0"><button class="pri sm" data-a="savelog">Save</button><button class="ghost" data-a="close">Close</button></div></div>
+  <label for="leT">What you talked about</label><textarea id="leT" style="min-height:120px">${esc(l.text)}</textarea>
+  <label for="leD">Date</label><input type="date" id="leD" value="${esc(l.d||'')}" style="max-width:220px">
+  <label>Tags</label>${tagPicker(l.tags)}
+  <div class="acts"><button class="pri" data-a="savelog">Save</button><button class="ghost" data-a="dellog">Delete this entry</button><button class="ghost" data-a="person" data-id="${esc(p.id)}">Back to ${esc(p.name)}</button></div>`)}
+function tagSheet(tag){const k=norm(tag),L=[];for(const p of people())(p.log||[]).forEach((l,i)=>{if((l.tags||[]).some(t=>norm(t)===k))L.push({p,l,i})});L.sort((a,b)=>String(b.l.d).localeCompare(String(a.l.d))||(b.l.at||0)-(a.l.at||0)||b.i-a.i);cur={k:'tag'};
+  open(`<div class="sh"><h3>${esc(tag)}</h3><button class="ghost" data-a="close">Close</button></div><p class="muted">${L.length} conversation${L.length===1?'':'s'} with this tag.</p>
+  ${L.map(({p,l,i})=>`<div class="log" data-a="editlog" data-v="${esc(p.id)}" data-i="${i}" style="cursor:pointer"><div class="s"><b>${esc(p.name)}</b> · ${esc(l.at?when(l.at):nice(l.d))}</div><div style="white-space:pre-wrap">${esc(String(l.text).slice(0,300))}</div></div>`).join('')}`)}
+
+function groupView(g){cur={k:'gview',o:g};const ms=(g.members||[]).map(id=>S.data.people[id]).filter(Boolean);
+ open(`<div class="sh"><h3>${esc(g.name)}</h3><button class="ghost" data-a="close">Close</button></div>${g.rel?`<p class="muted" style="margin-top:-6px">${esc(g.rel)}</p>`:''}
+ <div class="grid">${ms.map(m=>{const b=nextYearly(m.birthday);return `<button class="pc" data-a="person" data-id="${esc(m.id)}"><div style="display:flex;gap:12px;align-items:center"><div class="av">${esc(initials(m.name))}</div><div><b>${esc(m.name)}</b><span class="muted">${esc(m.rel||'')}</span></div></div>${b?`<div style="margin-top:8px"><span class="pill ${dayDiff(b)<=14?'hot':''}">Birthday ${esc(nice(b))}</span></div>`:''}</button>`}).join('')}</div>
+ ${g.notes?`<div class="kv"><b>Notes</b><div>${esc(g.notes)}</div></div>`:''}
+ <div class="acts"><button data-a="editgroup">Edit family</button></div>`)}
+function groupEdit(g){cur={k:'gedit',o:g};const sel=g.members||[];
+ open(`<div class="sh"><h3>${g.name?'Edit '+esc(g.name):'Add a family'}</h3><button class="ghost" data-a="close">Close</button></div><div class="acts" style="margin-top:0"><button class="pri" data-a="savegroup">Save</button></div>
+ <div class="two"><div><label for="gN">Family name</label><input id="gN" value="${esc(g.name||'')}" placeholder="e.g. Garcia family"></div><div><label for="gR">What they are to you</label><input id="gR" value="${esc(g.rel||'')}" placeholder="e.g. Compadres"></div></div>
+ <label>Members already in your book</label><div class="bar" id="gM">${people().map(p=>`<button class="sm pk" data-a="mpk" data-v="${esc(p.id)}" aria-pressed="${sel.includes(p.id)}">${esc(p.name)}</button>`).join('')||'<span class="muted">No one yet</span>'}</div>
+ <label>Add new members</label><div id="gNew">${[0,1].map(()=>`<div class="dl kr"><input placeholder="Name" aria-label="Name"><input placeholder="Role, e.g. godchild" aria-label="Role"></div>`).join('')}</div><button class="sm" data-a="gaddrow" type="button">Another row</button>
+ <label for="gX">Notes</label><textarea id="gX">${esc(g.notes||'')}</textarea>
+ <div class="acts"><button class="pri" data-a="savegroup">Save</button>${S.data.people[g.id]?'<button class="ghost" data-a="delgroup">Delete family (keeps the people)</button>':''}</div>`)}
+function personView(p){cur={k:'pview',o:p};const b=nextYearly(p.birthday);const y=+String(p.birthday||'').slice(0,4);
+ const kv=(l,v)=>v?`<div class="kv"><b>${l}</b><div>${esc(v)}</div></div>`:'';
+ const pts=tasks().filter(t=>t.person===p.id&&!t.done);
+ open(`<div class="sh"><div style="display:flex;gap:12px;align-items:center"><div class="av">${esc(initials(p.name))}</div><div><h3>${esc(p.name)}</h3><span class="muted">${esc(p.rel||'')}</span></div></div><button class="ghost" data-a="close">Close</button></div>
+ <div style="margin:10px 0">${b?`<span class="pill hot">Birthday ${esc(nice(b))}${y>1900?' · turns '+(parse(b).getFullYear()-y):''}</span>`:''}${(p.dates||[]).map(d=>{const n=nextYearly(d.date);return n?`<span class="pill">${esc(d.label||'Date')} ${esc(nice(n))}</span>`:''}).join('')}${followDue(p)?`<span class="pill late">${esc(followDue(p))}</span>`:''}</div>${(()=>{const ks=[...(b?[['bd','birthday']]:[]),...(p.dates||[]).filter(d=>nextYearly(d.date)).map(d=>['d:'+(d.label||'Date'),(d.label||'date').toLowerCase()])].filter(([k])=>!(p.alerts||{})[k]);return ks.length?`<div class="bar" style="margin:0 0 8px">${ks.map(([k,l])=>`<button class="sm" data-a="yalert" data-id="${esc(p.id)}" data-v="${esc(k)}">Yearly reminder for ${esc(l)}</button>`).join('')}</div>`:''})()}
+ ${(p.patrons||[]).length?`<div class="kv"><b>Patron saints</b>${p.patrons.map(x=>`<div>${esc(x.name)}${x.date?' · feast '+esc(parse(nextYearly(x.date)||x.date).toLocaleDateString(undefined,{month:'long',day:'numeric'})):''}</div>`).join('')}</div>`:''}
+ ${groupOf(p.id).length?`<div class="kv"><b>Part of</b><div class="bar" style="margin-top:4px">${groupOf(p.id).map(g=>`<button class="sm" data-a="person" data-id="${esc(g.id)}">${esc(g.name)}${g.rel?' · '+esc(g.rel):''}</button>`).join('')}</div></div>`:''}${(()=>{const K=kinOf(p);return K.length?`<div class="kv"><b>Family</b><div class="bar" style="margin-top:4px">${K.map(k=>`<button class="sm" data-a="person" data-id="${esc(k.id)}">${esc(k.name)}${k.rel?' · '+esc(k.rel):''}</button>`).join('')}</div></div>`:''})()}${kv(kinOf(p).length?'Other family notes':'Family',p.family)}${kv('Favourite things',p.likes)}
+ ${(p.sizes||[]).length?`<div class="kv"><b>Sizes</b>${p.sizes.map(z=>`<div class="row" style="padding:6px 0"><span class="t">${esc(z.item)}</span><b style="color:var(--ink);font-size:16px">${esc(z.size||'–')}</b>${z.checked?`<span class="s">${esc(nice(z.checked))}</span>`:''}</div>`).join('')}</div>`:''}
+ ${(p.appts||[]).length?`<div class="kv"><b>Appointments</b>${p.appts.map(x=>`<div class="row" style="padding:6px 0"><span class="t">${esc(x.name)}${x.who?' · '+esc(x.who):''}</span><span class="s">${x.next?`<span class="pill ${dayDiff(x.next)<0?'late':dayDiff(x.next)<=14?'hot':''}">Next ${esc(nice(x.next))}${x.time?' · '+esc(t12(x.time)):''}</span>`:x.last?'Last '+esc(nice(x.last)):'Not booked'}</span></div>`).join('')}</div>`:''}
+ ${(p.events||[]).filter(x=>x.date&&dayDiff(x.date)>=0).length?`<div class="kv"><b>Coming events</b>${p.events.filter(x=>x.date&&dayDiff(x.date)>=0).sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="row" style="padding:6px 0"><span class="t">${esc(x.name)}${x.type?' · '+esc(x.type):''}</span><span class="pill">${esc(nice(x.date))}</span></div>`).join('')}</div>`:''}${kv('Gift ideas',p.gifts)}${kv('Contact',p.contact)}${kv('Prayer intentions and notes',p.notes)}
+ ${bringBlock(p)}
+ ${(()=>{const L=prOpen().filter(x=>x.person===p.id);return `<h2 style="font-size:19px">Praying for ${esc(p.name)}</h2>${L.map(prRow).join('')}<button class="sm" data-a="prnew" style="margin-top:8px">Add a prayer intention</button>`})()}
+ <h2 style="font-size:19px">Add to timeline</h2><textarea id="lgT" placeholder="A conversation, a milestone or anything to remember"></textarea><label>Tags (optional)</label>${tagPicker([])}
+ <div class="bar" style="margin-top:8px"><input type="date" id="lgD" value="${today()}" style="flex:0 1 180px" aria-label="Date"><button class="pri" data-a="log">Save to timeline</button></div>
+ ${pts.length?`<h2 style="font-size:19px">To-dos for ${esc(p.name)}</h2>${pts.map(taskRow).join('')}`:''}
+ <button class="sm" data-a="ptask" style="margin-top:10px">Add a to-do for ${esc(p.name)}</button>
+ <h2 style="font-size:19px">Timeline</h2>${timeline(p)}
+ <div class="acts"><button data-a="editperson">Edit details</button></div>`)}
+
+function readPerson(){const p={...cur.o};const g=id=>$('#'+id).value.trim();
+ Object.assign(p,{name:g('pN'),rel:g('pR'),birthday:g('pB'),contact:g('pPh'),family:g('pF'),likes:g('pL'),gifts:g('pG'),notes:g('pX'),every:g('pE'),follow:g('pU')});
+ p.dates=[...document.querySelectorAll('#pDs .dl')].map(r=>({label:r.children[0].value.trim(),date:r.children[1].value})).filter(d=>d.date);
+ p.patrons=[...document.querySelectorAll('#g-pat .gr')].map(r=>({name:r.children[0].value.trim(),date:r.children[1].value})).filter(x=>x.name);p.kin=[...document.querySelectorAll('#pK .kr')].map(d=>({id:d.children[0].value,rel:d.children[1].value.trim()})).filter(k=>k.id&&k.id!==p.id).filter((k,i,a)=>a.findIndex(x=>x.id===k.id)===i);p.sizes=readGrid('sizes');p.appts=readGrid('appts');p.events=readGrid('events');return p}
+
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=el.dataset.id;
+ const T=S.data.tasks,P=S.data.people;
+ switch(a){
+ case 'close':close();break;
+ 
+ case 'editlog':logSheet(el.dataset.v,+el.dataset.i);break;
+ case 'savelog':{const p={...S.data.people[cur.o.id]},i=cur.i,txt=$('#leT').value.trim();if(!txt){$('#leT').focus();break}p.log=[...(p.log||[])];const old=p.log[i],d=$('#leD').value||old.d;p.log[i]={...old,text:txt,d,at:d===old.d?old.at:0,tags:readTags()};p.last=p.log.reduce((m,x)=>x.d>m?x.d:m,'');put('people',p);personView(p);toast('Saved');break}
+ case 'dellog':{const p={...S.data.people[cur.o.id]},prev=p.log;p.log=(p.log||[]).filter((_,j)=>j!==cur.i);put('people',p);personView(p);toast('Entry deleted',()=>{put('people',{...S.data.people[p.id],log:prev});personView(S.data.people[p.id])});break}
+ case 'tagsee':e.stopPropagation();tagSheet(el.dataset.v);break;
+ case 'evedit':$('#rsw').innerHTML='';eventSheet(S.data.events[id]);break;
+ case 'evrem':{$('#rsw').innerHTML='';const e=S.data.events[id];if(!e)break;let r='';if(e.time){const x=parse(e.date),[h,m]=e.time.split(':');x.setHours(+h,+m-60,0,0);if(x.getTime()>Date.now())r=ymd(x)+'T'+pad(x.getHours())+':'+pad(x.getMinutes())}eventSheet({...e,remind:e.remind||r});break}
+ case 'caprx':$('#rsw').innerHTML='';break;
+ case 'newevent':eventSheet({date:calSel||today()});break;
+ case 'event':eventSheet(S.data.events[id]);break;
+ case 'evpast':evPast=!evPast;render();break;
+ case 'mpk':el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');break;
+ case 'rq':{const n=el.dataset.n;if(n==='x'){$('#eRD').value='';$('#eRT').value='';break}if((n==='daybefore'||n==='wkbefore')&&!$('#eD').value){$('#eMsg').textContent='Pick the event date first.';break}const r=presetAt(n,$('#eD').value).split('T');$('#eRD').value=r[0];$('#eRT').value=r[1];$('#eRMsg').textContent='Set for '+remindTxt(r.join('T'))+'. Tap “Add alert to my phone”, then Save.';break}
+ case 'remics':{const r=readRemind(),msg=$('#eRMsg');if(!r){msg.textContent='Pick a reminder date first.';break}const title=$('#eN').value.trim()||cur.o.name||'Event';
+   saveOut('reminder-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40)+'.ics',remindIcs(cur.o.id||uid(),title,r,[$('#eD').value&&nice($('#eD').value),$('#eT').value&&t12($('#eT').value),$('#eP').value].filter(Boolean).join(' · ')),'text/calendar').then(ok=>{msg.textContent=ok?'Saved. Open the file and add it to your calendar, and your phone will remind you '+remindTxt(r)+'.':'The alert was not saved. Try again.'});break}
+ case 'saveevent':{const pk=[...document.querySelectorAll('#eW .pk[aria-pressed="true"]')].map(b=>b.dataset.v);const o={...cur.o,name:$('#eN').value.trim(),date:$('#eD').value,time:$('#eT').value,place:$('#eP').value.trim(),notes:$('#eX').value.trim(),people:pk,remind:readRemind()};
+   if(!o.name){$('#eMsg').textContent='Add what the event is (the first box).';$('#eN').focus();break}if(!o.date){$('#eMsg').textContent='Add a date.';$('#eD').focus();break}if(!o.id)o.id=uid();if(!o.created)o.created=Date.now();
+   const ptT=$('#ePt').value.trim(),ptD=$('#ePd').value;o.prepTitle=ptT;o.prepDays=ptD===''?'':+ptD;
+   if(ptT){const due=dShift(o.date,-(+ptD||0)),old=o.prepTask&&S.data.tasks[o.prepTask];const t=old?{...old,title:ptT,due}:{id:uid(),title:ptT,due,done:false,notes:'Before '+o.name+' ('+nice(o.date)+')',created:Date.now()};o.prepTask=t.id;put('tasks',t)}
+   else if(o.prepTask&&S.data.tasks[o.prepTask]&&!S.data.tasks[o.prepTask].done){del('tasks',o.prepTask);o.prepTask=''}
+   put('events',o);close();toast(ptT?'Event saved, with a to-do beforehand':'Event saved');break}
+ case 'delevent':{const o=del('events',cur.o.id);close();toast('Event deleted',()=>put('events',o));break}
+ case 'tonight':mTab='make';mFor='Dinner';break;
+ case 'mfor':mFor=el.dataset.v;render();break;
+ case 'mtab':mTab=el.dataset.v;render();break;
+ case 'rget':getRecipes();break;
+ case 'rsee':{const r=recipes()?.list.find(x=>x.id===id);if(r)recipeSheet(r);break}
+ case 'rsave':{const r=recipes()?.list.find(x=>x.id===id);if(!r)break;if(Object.values(S.data.meals).some(m=>m.name===r.name)){toast('Already in your meals');break}put('meals',{id:uid(),name:r.name,ings:r.ings.filter(x=>!PANTRY.test(x)),notes:(/^https:\/\//.test(r.src)?r.src+'\n\n':'')+r.steps});if(cur?.k==='recipe')close();toast('Saved to Our meals');break}
+ case 'pasterec':pasteSheet();break;
+ case 'rpsave':{const r=cur.o;const name=$('#rpT').value.trim();if(!name){$('#rpT').focus();toast('Give it a name');break}const m={id:uid(),name,ings:r.names||[],type:$('#rpTy').value,notes:r.lines?recipeNotes(r):r.url};put('meals',m);mTab='list';mealSheet(m);toast('Saved to Our meals. Check it over, then Save');break}
+ case 'newmeal':mealSheet({id:uid(),ings:[]});break;
+ case 'meal':mealView(S.data.meals[id]);break;
+ case 'editmeal':mealSheet(S.data.meals[cur.o.id]||cur.o);break;
+ case 'mshop':addToShop(missing(cur.o,haveSet()));break;
+ case 'savemeal':{const m={...cur.o,name:$('#mN').value.trim(),ings:$('#mI').value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean),notes:$('#mX').value.trim(),type:$('#mTy').value};if(!m.name){$('#mN').focus();break}put('meals',m);mealView(m);toast('Saved');break}
+ case 'sgo':{const t=el.dataset.t;close();location.hash='#'+el.dataset.r;setTimeout(()=>{const x=document.getElementById(t);if(x){x.scrollIntoView({block:'center'});x.classList.add('flash')}},120);break}
+ case 'bradd':{const t=$('#brIn').value.trim();if(!t){$('#brIn').focus();break}const p={...P[cur.o.id]};p.bring=[...(p.bring||[]),{id:uid(),text:t,at:Date.now()}];put('people',p);personView(p);$('#brIn')?.focus();break}
+ case 'brtog':{const p={...P[cur.o.id]};p.bring=(p.bring||[]).map(x=>x.id===el.dataset.v?{...x,done:!x.done,doneAt:x.done?0:Date.now()}:x);put('people',p);personView(p);toast(p.bring.find(x=>x.id===el.dataset.v)?.done?'Ticked off':'Back on the list');break}
+ case 'brdel':{const o={...P[cur.o.id]};const p={...o,bring:(o.bring||[]).filter(x=>x.id!==el.dataset.v)};put('people',p);personView(p);toast('Removed',()=>{put('people',o);if(cur&&cur.o.id===o.id)personView(o)});break}
+ case 'brshow':bringDone=!bringDone;personView(P[cur.o.id]);break;
+ case 'yalert':yAlert(id,el.dataset.v);break;
+ case 'pradd':{const t=$('#prIn').value.trim();if(!t){$('#prIn').focus();break}const low=t.toLowerCase(),who=people().find(p=>{const f=String(p.name||'').split(/\s+/)[0].toLowerCase();return f.length>1&&new RegExp('\\b'+f.replace(/[^a-z0-9]/g,'')+'\\b').test(low)});put('prayers',{id:uid(),text:t,person:who?who.id:'',start:today(),notes:'',entrusted:'',at:Date.now()});toast('Added');$('#prIn')?.focus();break}
+ case 'prnew':prSheet({id:uid(),person:cur&&cur.k==='pview'?cur.o.id:'',start:today(),at:Date.now()});break;
+ case 'predit':if((S.data.prayers||{})[id])prSheet(S.data.prayers[id]);break;
+ case 'prsave':{const t=$('#qT').value.trim();if(!t){$('#qT').focus();toast('Write who or what it is for');break}put('prayers',{...cur.o,text:t,person:$('#qP').value,start:$('#qD').value,notes:$('#qN').value.trim()});close();toast('Saved');break}
+ case 'prdone':{const x=S.data.prayers[id||cur.o.id];if(!x)break;put('prayers',{...x,entrusted:today()});if(cur&&cur.k==='prayer')close();if(cur&&cur.k==='pview')personView(P[cur.o.id]);toast('Entrusted to God',()=>put('prayers',x));break}
+ case 'prback':{const x=S.data.prayers[id||cur.o.id];if(!x)break;put('prayers',{...x,entrusted:''});if(cur&&cur.k==='prayer')close();toast('Back in your prayers');break}
+ case 'prdel':{const o=del('prayers',cur.o.id);close();toast('Deleted',()=>put('prayers',o));break}
+ case 'smundo':{if(smPend){smPend.undo();smPend=null}$('#rsw').innerHTML='';toast('Undone');break}
+ case 'smdone':smDone(id);break;
+ case 'smgo':$('#rsw').innerHTML='';location.hash='#'+el.dataset.v;break;
+ case 'tlwho':{if(!tlPend)break;const o=tlPend;tlPend=null;tlSave([id],o);break}
+ case 'tlundo':{if(!tlLast)break;const L=tlLast;L.ids.forEach(pid=>{const p=S.data.people[pid];if(p)put('people',{...p,log:(p.log||[]).filter(l=>l.id!==L.at&&l.at!==L.at)})});tlLast=null;$('#rsw').innerHTML='';toast('Removed from the timeline');break}
+ case 'rwk':rwK=el.dataset.v;render();break;
+ case 'rwmore':rwDone=true;render();break;
+ case 'madd':{const t=$('#rwIn').value.trim();if(!t){$('#rwIn').focus();toast('Type a title first');break}put('media',{id:uid(),title:t,kind:$('#rwKind').value,status:'want',at:Date.now()});toast('Added '+t);$('#rwIn')?.focus();break}
+ case 'medit':if(S.data.media[id])mediaSheet(S.data.media[id]);break;
+ case 'mstat':{const x=S.data.media[id];if(!x)break;const v=el.dataset.v;put('media',{...x,status:v,fin:v==='done'?today():x.fin||''});toast(v==='done'?'Finished. Tap it to add your thoughts':'Moved to now');break}
+ case 'mstar':{const n=+el.dataset.v;document.querySelectorAll('#rH .pk').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v<=n))};break;
+ case 'msave':{const t=$('#rT').value.trim();if(!t){$('#rT').focus();toast('Give it a title');break}const st=$('#rS').value;const x={...cur.o,title:t,kind:$('#rK').value,status:st,by:$('#rB').value.trim(),from:$('#rF').value.trim(),notes:$('#rN').value.trim(),stars:document.querySelectorAll('#rH .pk[aria-pressed="true"]').length,at:cur.o.at||Date.now()};x.fin=st==='done'?(cur.o.fin||today()):'';put('media',x);close();toast('Saved');break}
+ case 'mdel':{const o=del('media',cur.o.id);close();toast('Deleted',()=>put('media',o));break}
+ case 'delmeal':{const o=del('meals',cur.o.id);close();toast('Deleted',()=>put('meals',o));break}
+ case 'mstarters':{for(const [name,ings,type] of STARTERS)if(!Object.values(S.data.meals).some(x=>x.name===name))put('meals',{id:uid(),name,ings:ings.split(', '),type:type||'Dinner'});mTab='list';render();toast('Added. Change or delete any of them');break}
+ case 'have':{const p={...(S.data.prefs.pantry||{}),id:'pantry'};const k=norm(el.dataset.v),s=new Set((p.have||[]).map(norm));if(s.has(k))s.delete(k);else s.add(k);p.have=[...s];put('prefs',p);break}
+ case 'haveclr':put('prefs',{id:'pantry',have:[]});break;
+ case 'mshop':addToShop(missing(S.data.meals[id],haveSet()));break;
+ case 'wkshop':{const h=haveSet();addToShop([...new Map([...Array(2)].map((_,i)=>planFor(addDays(i))).filter(Boolean).flatMap(m=>missing(m,h)).map(x=>[norm(x),x])).values()]);break}
+ case 'mplan':{const d=[addDays(0),addDays(1)].find(x=>!planFor(x));if(!d){toast('Tonight and tomorrow are set. Change them under Tonight & tomorrow');break}put('plan',{id:d,meal:id});toast('Planned for '+(d===today()?'tonight':parse(d).toLocaleDateString(undefined,{weekday:'long'})));break}
+ case 'mmade':{const m={...S.data.meals[id]};m.last=today();put('meals',m);toast('Marked as made today');break}
+ case 'calday':calSel=calSel===el.dataset.v?'':el.dataset.v;render();break;
+ case 'calmv':{const b=calM?parse(calM):parse(today().slice(0,8)+'01');b.setMonth(b.getMonth()+(+el.dataset.v));calM=ymd(b);calSel='';render();break}
+ case 'bkdo':bkNow();break;
+ case 'appcopy':saveOut('Common-Book-'+today()+'.html',appCopy(),'text/html').then(ok=>{if(ok)toast('Copy of the app saved')});break;
+ case 'copyaddr':navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>toast('Address copied. Paste it into Chrome any time'),()=>toast('Could not copy here'));break;
+ case 'welcome':$('#wfF').click();break;
+ case 'bkshare':bkShare().then(ok=>{if(ok)bkDone('')});break;
+ case 'bklater':BK.snoozed=Date.now()+4*36e5;bkSave();$('#bkb').hidden=true;break;
+ case 'bkpick':bkPick();break;
+ case 'bkunpick':BK.folder='';bkSave();kvSet('dir',null);render();break;
+ case 'stab':sTab=el.dataset.v;render();break;
+ case 'seedstock':{let n=0;for(const [name,cat,low] of SUPPLIES)if(!Object.values(S.data.stock).some(o=>o.name===name)){put('stock',{id:uid(),name,cat,low,have:'',store:''});n++}sTab='home';render();toast(n?'Added '+n+' items. Count what you have and the list fills itself':'They are already here');break}
+ case 'sinc':case 'sdec':{const i={...S.data.stock[id]};const hv=i.have===''||i.have==null?(a==='sinc'?0:1):+i.have;i.have=Math.max(0,hv+(a==='sinc'?1:-1));put('stock',i);break}
+ case 'stock':stockSheet(S.data.stock[id]);break;
+ case 'newstock':stockSheet({id:uid(),low:1,have:''});break;
+ case 'savestock':{const g=x=>$('#'+x).value.trim();const i={...cur.o,name:g('sN'),have:g('sH')===''?'':+g('sH'),low:+g('sL')||0,cat:g('sC'),store:g('sS'),notes:g('sX')};if(!i.name){$('#sN').focus();break}put('stock',i);close();toast('Saved');break}
+ case 'delstock':{const o=del('stock',cur.o.id);close();toast('Deleted',()=>put('stock',o));break}
+ case 'shopgot':{const o=del('shop',id);if(typeof norm==='function'&&meals().some(m=>mIngs(m).some(x=>norm(x)===norm(o.name)))){const p={...(S.data.prefs.pantry||{}),id:'pantry'};p.have=[...new Set([...(p.have||[]).map(norm),norm(o.name)])];put('prefs',p)}toast('Got '+o.name,()=>put('shop',o));break}
+ case 'copyshop':{const t=[...extras().map(s=>'- '+s.name),...lowItems().map(i=>'- '+i.name+(i.store?' ('+i.store+')':''))].join('\n');navigator.clipboard.writeText(t).then(()=>toast('Shopping list copied'),()=>toast('Could not copy here'));break}
+ case 'giftx':put('prefs',{...S.data.prefs.note,id:'note',closed:true});break;
+ case 'i2c':{const i=S.data.inbox[id],g=churchGuess(i.text)||{};feastSheet({id:uid(),name:g.name||i.text,date:g.date||'',yearly:true,note:''});cur.inbox=id;break}
+ case 'feast':feastSheet(S.data.feasts[id]);break;
+ case 'savefeast':{const f={...cur.o,name:$('#fN').value.trim(),date:$('#fD').value,yearly:$('#fY').value==='1',note:$('#fX').value.trim()};if(!f.name){$('#fN').focus();break}if(!f.date){$('#fD').focus();break}const ib=cur.inbox;put('feasts',f);if(ib)del('inbox',ib);close();toast('Added to the liturgical calendar');break}
+ case 'delfeast':{const o=del('feasts',cur.o.id);close();toast('Removed',()=>put('feasts',o));break}
+ case 'tog':{const t={...T[id]};t.done=!t.done;t.doneAt=t.done?Date.now():0;put('tasks',t);if(t.done)toast('Done: '+t.title,()=>put('tasks',{...t,done:false,doneAt:0}));if(cur?.k==='pview')personView(P[cur.o.id]);break}
+ case 'task':taskSheet(T[id]);break;
+ case 'newtask':taskSheet({id:uid(),title:'',due:'',done:false});break;
+ case 'qd':$('#tD').value=el.dataset.v===''?'':addDays(+el.dataset.v);break;
+ case 'savetask':{const t={...cur.o,title:$('#tT').value.trim(),due:$('#tD').value,person:$('#tP').value,notes:$('#tN').value.trim()};if(!t.title){$('#tT').focus();break}if(!t.created)t.created=Date.now();put('tasks',t);close();toast('Saved');break}
+ case 'deltask':{const o=del('tasks',cur.o.id);close();toast('Deleted',()=>put('tasks',o));break}
+ case 'tf':tFilter=el.dataset.v;render();break;
+ case 'i2t':{const i=S.data.inbox[id];del('inbox',id);taskSheet({id:uid(),title:i.text,due:'',done:false});break}
+ case 'i2p':{const i=S.data.inbox[id];if(!people().length){toast('Add someone in People first');location.hash='people';break}
+   cur={k:'i2p',o:i};open(`<div class="sh"><h3>Save under a person</h3><button class="ghost" data-a="close">Close</button></div><p style="white-space:pre-wrap">${esc(i.text)}</p><label for="ipP">Who is it about?</label><select id="ipP">${personOpts('').replace('<option value="">Nobody</option>','')}</select>
+   <label for="ipW">Save it as</label><select id="ipW"><option value="log">A conversation or memory</option><option value="likes">Something they love</option><option value="gifts">A gift idea</option><option value="notes">A prayer intention or note</option><option value="family">Family news</option></select><div class="acts"><button class="pri" data-a="i2pgo">Save</button></div>`);break}
+ case 'i2pgo':{const p={...P[$('#ipP').value]},w=$('#ipW').value,txt=cur.o.text;if(!p.id)break;
+   if(w==='log'){p.log=[...(p.log||[]),{d:today(),text:txt,at:Date.now()}];p.last=today()}else p[w]=(p[w]?p[w]+'\n':'')+txt;
+   const iid=cur.o.id;put('people',p);del('inbox',iid);close();toast('Saved under '+p.name);break}
+ case 'idel':{const o=del('inbox',id);toast('Removed',()=>put('inbox',o));break}
+ case 'newperson':personEdit({id:uid(),dates:[],log:[]});break;
+ case 'person':if(!P[id])break;if(P[id].kind==='group')groupView(P[id]);else personView(P[id]);break;
+ case 'newgroup':groupEdit({id:uid(),kind:'group',members:[]});break;
+ case 'editgroup':groupEdit(P[cur.o.id]||cur.o);break;
+ case 'gaddrow':$('#gNew').insertAdjacentHTML('beforeend','<div class="dl kr"><input placeholder="Name" aria-label="Name"><input placeholder="Role, e.g. godchild" aria-label="Role"></div>');break;
+ case 'savegroup':{const g={...cur.o,kind:'group',name:$('#gN').value.trim(),rel:$('#gR').value.trim(),notes:$('#gX').value.trim()};if(!g.name){$('#gN').focus();toast('Give the family a name');break}const m=[...document.querySelectorAll('#gM .pk[aria-pressed="true"]')].map(b=>b.dataset.v);for(const d of document.querySelectorAll('#gNew .kr')){const n=d.children[0].value.trim();if(!n)continue;const np={id:uid(),name:n,rel:d.children[1].value.trim(),dates:[],log:[],updated:Date.now()};put('people',np);m.push(np.id)}g.members=[...new Set(m)];g.updated=Date.now();put('people',g);groupView(g);toast('Saved '+g.name);break}
+ case 'delgroup':{const o=del('people',cur.o.id);close();toast('Deleted '+o.name,()=>put('people',o));break}
+ case 'editperson':personEdit(P[cur.o.id]||cur.o);break;
+ case 'addkin':$('#pK').insertAdjacentHTML('beforeend',kinRow(cur.o));break;
+ case 'addrow':$('#g-'+el.dataset.v).insertAdjacentHTML('beforeend',gridRow(el.dataset.v));break;
+ case 'addpat':$('#g-pat').insertAdjacentHTML('beforeend',pgRow());break;
+ case 'adddate':$('#pDs').insertAdjacentHTML('beforeend','<div class="dl"><input placeholder="What" aria-label="Date label"><input type="date" aria-label="Date"></div>');break;
+ case 'saveperson':{const p=readPerson();if(!p.name){$('#pN').focus();break}put('people',p);personView(p);toast('Saved '+p.name);break}
+ case 'delperson':{const o=del('people',cur.o.id);close();toast('Removed '+o.name,()=>put('people',o));break}
+ case 'log':{const txt=$('#lgT').value.trim();if(!txt)break;const p={...P[cur.o.id]};const d=$('#lgD').value||today();p.log=[...(p.log||[]),{d,text:txt,at:d===today()?Date.now():0,tags:readTags()}];if(!p.last||d>p.last)p.last=d;if(p.follow&&dayDiff(p.follow)<=0)p.follow='';put('people',p);personView(p);toast('Saved');break}
+ case 'ptask':taskSheet({id:uid(),title:'',due:'',done:false,person:cur.o.id});break;
+ }});
+
+greet();
+setRoute();
+connect();
+}
+</script>
+<script>if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
