@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Common Book">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Common Book</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="A gentle personal notebook app for one person, kept only on your own device: jot down anything in a quick note box, keep a simple to-do list and events, remember the people you love with birthdays, family, favourite things, gift ideas and a timeline of conversations, plan meals from the family's own recipes and what is in the house, keep a shopping list that fills itself from what is running low at home, and follow the Catholic church year with seasons, feast days and patron saints. Warm green, Marian blue and blush look with a serif heading, works on phone and laptop.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
@@ -137,6 +138,7 @@ h2:first-child{margin-top:4px}
 <body>
 <script type="application/json" id="welcome">{"app":"my-book","v":1,"data":{}}</script>
 <div id="note"></div>
+<div id="inst" class="pad" hidden style="background:var(--gold);color:var(--goldk)"><div class="wrap" style="padding:14px 0"></div></div>
 <div id="where" class="pad" hidden><div class="wrap" style="padding:14px 0"></div></div>
 <div id="bkb" class="pad" hidden><div class="wrap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0"><span id="bkbT" style="flex:1 1 220px"></span><button class="pri sm" data-a="bkdo">Back up now</button><button class="ghost sm" data-a="bklater">Later</button></div></div>
 <header class="pad"><div class="wrap">
@@ -205,9 +207,28 @@ let canStore=true;try{localStorage.setItem('my-book-test','1');canStore=localSto
 const okPlace=location.protocol==='file:'||location.protocol==='https:'||location.protocol==='http:';
 function whereCard(){const el=$('#where');if(canStore&&okPlace){el.hidden=true;return}
   el.firstElementChild.innerHTML=`<b>Before you start: open this book the lasting way.</b> Right now it is open from a temporary link (${location.protocol.replace(':','')}), so what you write may not be kept and the link can stop working.<ol><li>Make sure <b>Common-Book.html</b> is in your phone\u2019s <b>Download</b> folder (in the email, tap the download arrow on the attachment).</li><li>Open <b>Chrome</b>, tap the address bar, and type exactly: <b style="user-select:all;word-break:break-all">file:///sdcard/Download/Common-Book.html</b> then tap Go. If Chrome asks to see your files, tap <b>Allow</b>.</li><li>When the book opens, tap the <b>⋮</b> menu, then the <b>☆</b> star to bookmark it (or <b>Add to Home screen</b>). Always open it from there, never from the email or the Files app.</li></ol></ol>`;el.hidden=false}
-async function connect(){S.mode='local';loadLocal();whereCard();
+/* One-tap setup: the link carries her starter pages after "#setup=", which browsers never send to the website. */
+const WV=/; wv\)/.test(navigator.userAgent);
+const SETUP=(location.hash.match(/^#setup=([\w-]+)$/)||[])[1]||'';
+if(SETUP&&!WV)history.replaceState(null,'',location.pathname);
+async function runSetup(){if(!SETUP||WV||!canStore||localStorage.getItem('my-book-setup'))return;
+  try{const b=Uint8Array.from(atob(SETUP.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    const t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    bkMerge(JSON.parse(t));localStorage.setItem('my-book-setup','1');BK.dirty=false;BK.snoozed=Date.now()+2*864e5;bkSave();toast('Welcome! Your book is ready')}
+  catch(e){console.warn(e);showNote('Your welcome pages did not load. The link may have been cut short. Try tapping it again from the message.')}}
+let instEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instCard()});
+addEventListener('appinstalled',()=>{instEv=null;$('#inst').hidden=true;try{localStorage.setItem('my-book-inst','done')}catch(e){}toast('Your book is on your Home screen')});
+function instCard(){const el=$('#inst'),w=el.firstElementChild;
+  if(WV){w.innerHTML='<b>One more step:</b> this opened inside another app. Tap the menu <b>⋮</b> at the top and choose <b>Open in Chrome</b> (or <b>Open in browser</b>).';el.hidden=false;return}
+  let st='';try{st=localStorage.getItem('my-book-inst')||''}catch(e){}
+  if(location.protocol==='file:'||!canStore||st||matchMedia('(display-mode: standalone)').matches){el.hidden=true;return}
+  const how=/SamsungBrowser/.test(navigator.userAgent)?'Tap the menu <b>☰</b> at the bottom, then <b>Add page to</b>, then <b>Home screen</b>.':'Tap the menu <b>⋮</b> at the top, then <b>Add to Home screen</b>.';
+  w.innerHTML='<b>Keep your book handy.</b> '+(instEv?'Put it on your Home screen and open it from there.':how)+'<div class="bar" style="margin-top:10px">'+(instEv?'<button class="pri" data-a="inst">Add to Home screen</button>':'')+'<button class="ghost" data-a="instno">'+(instEv?'Not now':'Done')+'</button></div>';el.hidden=false}
+async function connect(){S.mode='local';loadLocal();whereCard();instCard();
   if(canStore&&!localStorage.getItem('my-book-welcomed')){try{const w=JSON.parse($('#welcome').textContent);bkMerge(w);BK.dirty=false;bkSave();localStorage.setItem('my-book-welcomed','1')}catch(e){console.warn(e)}}
   if(canStore&&!localStorage.getItem('my-book-seed1')&&!S.data.prefs.seed?.rav){try{addStarter();put('prefs',{id:'seed',rav:1});localStorage.setItem('my-book-seed1','1')}catch(e){console.warn(e)}}
+  await runSetup();
   try{if(navigator.storage?.persist){S.persist=await navigator.storage.persist()}}catch(e){}
   render();bkCheck()}
 addEventListener('storage',e=>{if(e.key===LK){loadLocal();render()}});
@@ -1208,6 +1229,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  case 'bkdo':bkNow();break;
  case 'appcopy':saveOut('Common-Book-'+today()+'.html',appCopy(),'text/html').then(ok=>{if(ok)toast('Copy of the app saved')});break;
  case 'copyaddr':navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>toast('Address copied. Paste it into Chrome any time'),()=>toast('Could not copy here'));break;
+ case 'inst':if(instEv){const v=instEv;instEv=null;v.prompt();v.userChoice.finally(instCard)}break;
+ case 'instno':try{localStorage.setItem('my-book-inst','no')}catch(e){}instCard();break;
  case 'welcome':$('#wfF').click();break;
  case 'bkshare':bkShare().then(ok=>{if(ok)bkDone('')});break;
  case 'bklater':BK.snoozed=Date.now()+4*36e5;bkSave();$('#bkb').hidden=true;break;
